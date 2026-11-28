@@ -1,0 +1,12 @@
+# Citation metadata for the public research snapshot.
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite this version."
+title: "An Attracting Periodic Orbit of an Invariant Observer"
+authors:
+  - family-names: "LostPatrol"
+    website: "https://github.com/LostPatrol"
+version: 0.1.0
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/LostPatrol/invariant-observer-counterexample"
+url: "https://github.com/LostPatrol/invariant-observer-counterexample/releases/tag/v0.1.0"
