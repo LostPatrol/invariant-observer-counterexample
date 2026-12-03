@@ -1,0 +1,45 @@
+% Fixed-section shooting, subdivision, and the split return estimates.
+\subsection{Anisotropic continuation with variable flight times}\label{app:extended}
+
+For the first six components of \(\theta\), set \(t_i=\theta_i/\theta_{0i}-1\), and set
+\((t_7,t_8)=(u-1/3,v)\). The extended box is centered at the same \(\theta_0\) as Proposition~\ref{supp:parameter} and has the half-widths
+\begin{equation}\label{eq:extended-box}
+ |t_i|\le w_i,\qquad
+ w=\big(2^{-16},2^{-18},2^{-18},2^{-13},2^{-16},2^{-18},2^{-22},17\cdot2^{-26}\big).
+\end{equation}
+The branch is analytic throughout this box. Its least period lies in \([7.53392,7.53401]\,\mathrm{s}\). The squared norm of the one-turn derivative is below \(0.95\) in an adapted section norm on each of 17 parameter slabs. At a fixed parameter, the derivative acts in the same norm at launch and return.
+
+\paragraph{Fixed sections and flight residual.}
+At each of the \(256\) frozen nodes reserve one phase component and one quaternion component. For the latter use the largest quaternion magnitude of the reference node, with its reference sign. The launch chart retains \(x>0,y=0\). Away from the launch, choose the phase component by the largest remaining central difference of the reference trajectory and hold that component fixed at its reference level. The five other coordinates are free. Complete the unit quaternion by the signed positive square root of one minus the sum of squares of its other three components. On the certified tube the square-root argument stays positive. When computing bounds, both square-root endpoints are verified by outward squaring.
+
+For each chart let \(y_i\in\mathbb R^5\) be its free coordinates and let \(s_i\) be the physical offset of its next flight time from \(h\alpha_0\), where \(h=1/32\) and \(\alpha_0\) is the frozen time scale. Each Taylor flight uses the local time scale \(\alpha_0+s_i/h\). In the residual \(\mathcal H\), compare its endpoint with the next chart state in all six components except that chart's eliminated quaternion component. Norm conservation and a strictly positive signed arrival component recover that seventh equation. The result is a square analytic residual in the \(1536\) free coordinates and offsets, with positive times for all flights. The Jacobian uses the same state and coefficient Taylor jets as above. Its additional factors are the derivative of the square-root chart and \(1/h\) for the flight offset.
+
+\paragraph{Weighted shooting on each slab.}
+Let \(b=2^{-26}\), and for \(j=-8,\ldots,8\) use \(v\in[(2j-1)b,(2j+1)b]\). All seven other coordinates keep their widths in \eqref{eq:extended-box}. Fix one numerical center \(X_0\), predictor \(W\), and inverse proposal \(R\) for each slab. The affine center is \(X_c(\theta)=X_0+W(t-t_0)\). For a vector of positive radii \(r\) use the norm \(\|z\|_r=\max_l |z_l|/r_l\). Enclose both derivatives of \(\mathcal H\) over the full predictor and state tube. With \(A_0\) the point Jacobian proposal, let \(D_{il}\) majorize the entrywise magnitudes of \([D_X\mathcal H]-A_0\), and let \(q_0\) bound \(\|I-RA_0\|_\infty\). A componentwise vector \(s\) bounding the derivative contribution on the radius vector is given by
+\[
+ s \ \ge\ |R|D r+q_0\|r\|_\infty\mathbf1.
+\]
+For the offset of the map at \(X_c\), use a componentwise bound \(\eta\) obtained from \(|R[\mathcal H(X_0;\theta_c)]|\) and the integral of \(D_X\mathcal H\,W+D_t\mathcal H\) along the segment from \((X_0,\theta_c)\) to \((X_c,\theta)\). The signed sum in this derivative is enclosed before magnitudes are taken. If \(s_i+\eta_i<r_i\) for all \(i\), then \(X\mapsto X-R\mathcal H(X;\theta)\) is a strict contraction on its weighted cube. The unique fixed point also lies in the tighter tube with radius vector \(s+\eta\). The numerical radii are proposals. The final derivative, inward and image bounds are recomputed with directed rounding.
+
+Nonsingularity of \(RD_X\mathcal H\) follows from the weighted derivative defect, and the analytic implicit function theorem applies also at the slab faces. On a shared face the difference of the two affine centers is a signed constant plus a linear function of the seven common parameters. The checker bounds its coordinate magnitudes and adds the image radii from one side. Strict inclusion in the other side's shooting cube identifies the two roots on the entire face. Local uniqueness then joins their analytic branches. To identify the central orbit, flow from each old frozen node for signed times of at most \(2^{-30}\,\mathrm{s}\). The old \(10^{-10}\) shooting bounds and a direct physical field enclosure on a radius-\(2^{-23}\) neighborhood give a strict flow cover and a signed phase crossing in that time interval. The resulting section coordinates and duration offsets lie in the new central shooting cube. Thus the old solution is its unique central root.
+
+\paragraph{Least period and split return.}
+Recompute the whole-step enclosures on the tighter image tube. The return exclusions in Section~\ref{app:parameter} apply with the local times, and the verified signs close every quaternion link. The total time is \(8\alpha_0+\sum_i s_i\). Summing the flight predictor coefficients with sign before bounding this total retains the correlation between the flight offsets.
+
+Use \(128\) blocks of two flights. Let \(A_j\) be the exact section derivative with lift and time projection as in Section~\ref{app:parameter}. A periodic frame \(L_j\) maps its five components into groups of dimensions two and three. The slow conjugate pair of the nominal return proposes the first group and the other directions form the second. Midpoint Schur and QR factors and group Lyapunov factors propose the frames. The verified estimates allow all intergroup couplings. For an approximate inverse \(Z_j\), check \(e_j=\|L_jZ_j-I\|_\infty<1\). The adapted derivative \(L_{j+1}A_jL_j^{-1}\) equals
+\[
+ \big(L_{j+1}A_jZ_j\big)(L_jZ_j)^{-1},
+\]
+so the entrywise error from using \(Z_j\) is bounded by
+\(\|L_{j+1}A_jZ_j\|_\infty e_j/(1-e_j)\). For each adapted group block, enclose its Euclidean operator norm. The midpoint norm uses a positive Gram difference verified by congruence, and its interval error is bounded by an outward Frobenius estimate. A direct Frobenius bound also suffices.
+
+Put these four nonnegative norm bounds in a \(2\times2\) comparison matrix \(C_j\). The vector of the two group norms is bounded componentwise by multiplication with \(C_j\). Let \(P=C_{127}\cdots C_0\) and choose a positive vector \(a\). The outward bound \(\max_l(Pa)_l/a_l\) bounds the return in the norm \(\max_l\|(L_0z)_l\|_2/a_l\), since the final frame is again \(L_0\). This retains different attenuation rates of the two groups across a turn. The run verifies a squared bound below \(0.95\) on every slab. The largest shooting derivative and inward bounds are below \(0.086\) and \(0.573\), respectively. The largest face-inclusion ratio is below \(0.574\). Together with the positive least period and exclusion of early returns, these bounds give transverse exponential attraction of the primitive cycle throughout \eqref{eq:extended-box}.
+
+\paragraph{Field-angle interpretation.}
+Let \(\eta\) be the angle to \(-e_3\), and let \(\phi\) be magnetic azimuth from \(e_1\). For \(a=\tan(\eta/2)\), the chart has \(u=a\cos\phi,\ v=a\sin\phi\). If \(|\eta-\eta_0|\le A\) in radians, tangent addition gives
+\[
+ |a-1/3|\le b_A
+ =\frac{(1+1/9)t}{1-t/3},
+ \qquad t=\frac{A/2}{1-(A/2)^2/2}.
+\]
+Thus \(|\phi|\le F\) implies \(|u-1/3|\le b_A+(1/3+b_A)F^2/2\) and \(|v|\le(1/3+b_A)F\). For a spherical cap of angular radius \(G\), the chord length is at most \(G\). The inverse chart and Cauchy--Schwarz give \(|v|\le G/(9/5-G)\) and \(|u-1/3|\le(16/15)G/(9/5-G)\). Substituting the exact rational degree bounds \(A=0.0000245^\circ\), \(F=0.0000434^\circ\), and \(G=0.0000229^\circ\), with \(\pi<22/7\) in the conversion, proves inclusion of the corresponding angle rectangle and cap in \eqref{eq:extended-box}.

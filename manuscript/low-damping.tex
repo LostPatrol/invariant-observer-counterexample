@@ -1,0 +1,84 @@
+% Exact orbit and signed, parameter-dependent Floquet certificate.
+\subsection{Reduced damping disparity and a Floquet crossing}\label{app:low-damping}
+
+The preceding horizontal-field result certifies \(0<\lambda\le1/5\) at damping ratio \(75\) by a quadratic storage that admits every unit heading direction in the linearized channel. Here the field is still horizontal and aligned with the equatorial construction. Its actual periodic phase determines the variation in that channel.
+
+\paragraph{Exact orbit and normal dynamics.}
+Take \(K=I\), \(p_*=(15,2)^\top/\sqrt{229}\), \(z_*=0\), \(q=1/2\), \(e_*=qJp_*\), \(Z_*=5/6\), \(B_z=0\), and \(JB_h=p_*\). Put \(r=p_{*2}/p_{*1}=2/15\), \(u=1/(qr)=15\), \(v=r/q=4/15\), and choose
+\[
+ (h_1,h_2,d)=(Z_*+u,Z_*-v,(1-q^2)/Z_*)=(95/6,17/30,9/10).
+\]
+The two horizontal stationarity identities are \(uqr=vq/r=1\), and \(dZ_*+q^2=1\) is the vertical identity. Along the fiber \(Qe_3=n_*=(p_*,0)\), orthogonality gives \(n_*^\top QB=B_z=0\), so \(c=0\) for every \(\lambda\). The equation \(\dot Q=-q[n_*]_\times Q\) gives a least physical period \(T=4\pi\). Choose the origin of the phase so that \(QB(0)=(Jp_*,0)\). Then \(QB(t)=\cos(qt)(Jp_*,0)-\sin(qt)e_3\). Differentiating \(n^\top QB=0\) at the orbit gives
+\(\delta c=\lambda(\cos(qt)\delta\varphi-\sin(qt)\delta z)\), with \(\delta p=Jp_*\delta\varphi\). The phase coordinate has zero input to the normal equations since \(c\) vanishes along the entire fiber.
+
+Use the coordinates \((\delta\varphi,\delta z,\delta e_1/p_{*1},\delta e_2/p_{*2},\delta Z)\) of the preceding calculation. Linearizing
+\(\dot p=ze+cJp,\ \dot z=-p^\top e,\ \dot e=(ZI-D)e-p+cJe,\ \dot Z=1-z-dZ-\|e\|^2\)
+gives the fundamental matrix equation
+\begin{equation}\label{eq:low-normal}
+ \dot X=(A+\lambda b\,(\cos(qt),-\sin(qt),0,0,0))X,\qquad X(0)=I,
+\end{equation}
+where
+\[
+ A=\begin{pmatrix}
+0&1/2&0&0&0\\
+-1/2&0&-225/229&-4/229&0\\
+2/15&0&-15&0&-1/15\\
+-15/2&0&0&4/15&15/4\\
+0&-1&30/229&-30/229&-9/10
+ \end{pmatrix},\qquad b=\begin{pmatrix}1\\0\\-1/2\\-1/2\\0\end{pmatrix}.
+\]
+This matrix evolution is the quotient transverse to the orbit phase. It gives the five transverse multipliers of the physical periodic orbit. At zero gain the monic characteristic polynomial of \(A\) has coefficients \(469/30,1001/100,307/40,11/25,1/24\), in descending order after the leading term. Its Routh column is
+\[
+ 1,\quad 469/30,\quad 111611/11725,\quad
+ 3882253/558055,\quad 885902497/2329351800,\quad 1/24 .
+\]
+The trace recurrence for the coefficients and the Routh elimination are checked with rational arithmetic.
+
+\paragraph{A limit of phase-independent certification.}
+If the heading row in \eqref{eq:low-normal} is allowed to be any unit direction in its first two entries, the constant choice \((-1,0)\) gives \(A-\lambda b e_1^\top\). Its characteristic constant term is \(1/24-7\lambda/8\). Only the first column changes, so this affine identity follows by exact evaluation at \(0\) and \(1/5\), where the constants are \(1/24\) and \(-2/15\). For \(\lambda>1/21\) the negative constant term forces a positive real root. A certificate for every independent unit-direction signal therefore fails in part of the attractive range of the actual spin.
+
+\paragraph{One signed return polynomial.}
+Write \(\lambda=(1+\xi)/8\), so \(0\le\lambda\le1/4\) corresponds to \(|\xi|\le1\) on the real axis. Divide the fixed period into \(128\) equal steps of physical length \(h=T/128\). At step \(j\), use local time \(s\in[0,1]\) and the coefficient
+\[
+ h\left[A+\frac{1+\xi}{8}\,b\,
+    \big(\cos((j+s)qh),-\sin((j+s)qh),0,0,0\big)\right].
+\]
+Let \(\Phi_j\) be the exact local evolution from the identity. The normalized local Taylor recurrence differentiates \(\partial_s X=h(A+\lambda b\,(\cdots))X\). The constant term is \(I\), and each next coefficient is the coefficient of the right-hand side at the preceding degree divided by the new degree. The harmonic coefficients come from the sine and cosine derivative recurrence. Since coefficients use only preceding time degrees and nonnegative powers of \(\xi\), truncating in \(\xi\) does not affect retained coefficients. The code uses degree \(32\) in \(s\) and degree \(22\) in \(\xi\). It evaluates the local polynomial \(S_j(\xi)\) at \(s=1\). The starting constants are enclosed by the alternating rational series in \(\pi=16\arctan(1/5)-4\arctan(1/239)\) and in the sine and cosine of \(qh\). The outward angle-addition recurrence encloses the other step origins.
+
+For the remainder use complex disks \(|s|\le4\) and \(|\xi|\le8\). On these disks \(|\lambda|\le9/8\), each harmonic modulus is below \(5/4\) since \(4qh<1/5\), \(\|A\|_\infty<16\), and \(\|b\|_\infty=1\). Along a straight complex segment the growth exponent is at most \(4h(16+(9/8)(5/2))<8\). The complex solution therefore has infinity norm below \(3^8\) there. The time Taylor tail at \(s=1\) is bounded by \(3^8\,4^{-33}/(1-1/4)\) via Cauchy's estimate. The time polynomial is bounded by \((4/3)3^8\) for \(|\xi|\le8\), so its parameter tail on \(|\xi|\le1\) is at most \((4/3)3^8\,8^{-23}/(1-1/8)\). Their sum \(\epsilon<1.355\cdot10^{-16}\) bounds the local error also for complex \(\xi\).
+
+Start with \(P_0=I\) and \(E_0=0\). Multiply the signed polynomials as \(P_{j+1}=[S_j P_j]_{\le22}\), enclosing their actual coefficients by interval arithmetic. Let \(\bar P_j=\sum_v |P_{j,v}|\) and \(\bar S_j=\sum_u |S_{j,u}|\), with entrywise absolute values and checked upper bounds. With \(\mathbf1\) denoting the matrix of ones, the entrywise error majorant can be updated by
+\[
+ E_{j+1}=(\bar S_j+\epsilon\mathbf1)E_j+
+       \epsilon\mathbf1\,\bar P_j+\sum_{u+v>22}|S_{j,u}|\,|P_{j,v}|.
+\]
+Indeed, for \(M_j=\Phi_{j-1}\cdots\Phi_0\), the exact difference at the next step is
+\(\Phi_j(M_j-P_j)+(\Phi_j-S_j)P_j+[S_jP_j]_{>22}\).
+This proves the enclosure throughout the complex \(\xi\) disk, with the same \(\xi\) at all \(128\) steps. The largest final error entry is below \(7.248\cdot10^{-9}\), and the largest signed coefficient interval width is below \(4.038\cdot10^{-8}\).
+
+\paragraph{Directed spectral tests.}
+Write \(M=X(T)\). On a real parameter interval, choose complex binary64 basis proposals \(L,Z\), and verify \(e=\|LZ-I\|_\infty<1\) using complex moduli. The exact similar matrix is \(F=(LMZ)(LZ)^{-1}\). Its difference from \(LMZ\) has infinity norm at most \(\|LMZ\|_\infty e/(1-e)\). Apply \(L,Z\) to the signed polynomial coefficients before interval evaluation. The polynomial's derivative bounds deviations about the local parameter midpoint, and \(|L|E_{128}|Z|\) bounds the transformed flow error. With exact binary64 center proposals \(\nu_i\), directed row sums enclose \(F\) in Gershgorin disks of radii \(r_i\) centered at \(\nu_i\). All multipliers belong to this union. A disk disjoint from every other disk contains exactly one multiplier with algebraic multiplicity, by continuous deformation from the diagonal matrix of centers. The same real model has conjugate spectra in all bases.
+
+At \(\lambda=1/5\) the certified spectral radius lies in \([0.90628729,0.90628757]\). The independently integrated floating estimate is \(0.90628742952\). On \([0,6/25]\) nine spectral inclusions give an upper bound \(0.999136\). On \([49/200,1/4]\) four inclusions give a lower bound \(1.000896\) for the simple conjugate pair, with the other three multipliers inside the disk of radius \(1/2\). These spectral checks use restrictions of the same return polynomial.
+
+\paragraph{Uniqueness and direction of the crossing.}
+On the intervening interval \([6/25,49/200]\), one isolated disk is contained in \(\operatorname{Im}\mu>1/2\), a second is contained in \(\operatorname{Im}\mu<-1/2\), and the other three disks lie in \(|\mu|<1/2\). This identifies a simple analytic conjugate pair. To enclose the derivative of \(F\), Cauchy's estimate bounds the derivative in \(\lambda\) of the flow remainder entrywise by \(8E_{128}/(1-|\xi|)\). Add this bound to the differentiated polynomial after transformation, and apply the same inverse-defect correction as for \(F\).
+
+Isolate the row and column of the upper disk and write \(F=\bigl(\begin{smallmatrix}a&b_0\\ c_0&D_0\end{smallmatrix}\bigr)\) in that order. For the eigenvalue \(\mu\) in the disk, the inverse \(V=(\mu I-D_0)^{-1}\) exists, with \(\|V\|_\infty\le g^{-1}\) for \(g=\min_{j\ne i}(|\nu_i-\nu_j|-r_i-r_j)>0\). The bound follows by applying the matrix to a vector in its largest coordinate. Then \(\mu=a+b_0 Vc_0\). Differentiating this identity gives
+\[
+ \mu'=\frac{a'+b_0' Vc_0+b_0 Vc_0'+b_0 VD_0' Vc_0}
+                 {1+b_0 V^2c_0}.
+\]
+The disk radii bound \(\|b_0\|_1\) and \(\|c_0\|_\infty\), and \(\|b_0\|_1\|V\|_\infty^2\|c_0\|_\infty<1\). Use the outward derivative matrices in the numerator to bound \(|\mu'-a'|\). Substituting \(|\mu-\nu_i|\le r_i\) in \(2\operatorname{Re}(\overline{\mu}\mu')\) gives a strict lower bound \(4.25\) for the slope of the squared modulus on the whole intervening interval. At \(0.244004\) the upper modulus bound is below \(0.99999982\). At \(0.244005\) a lower modulus bound exceeds \(1.00000183\). Hence there is a unique crossing at \(\lambda_*\) in this bracket. For \(0<\lambda<\lambda_*\) the orbit is transversely exponentially attracting. For \(\lambda_*<\lambda\le1/4\) it is unstable. At the crossing the transverse linearization has a simple nonreal pair on the unit circle and three strictly stable multipliers.
+
+\paragraph{Damping comparison and a structural bound.}
+The dimensionless axis dampings \(h_i/(2\sqrt{k_i})\) are \((75/16,1/16)\) in the first horizontal witness and \((95/12,17/60)\) here. The weaker damping increases by \(68/15\), and the stronger damping increases by \(76/45\). The disparity falls from \(75\) to \(475/17\). This family still has an overdamped axis.
+
+In the same \(K=I\) equatorial construction a disparity bound follows when the aligned orbit attracts for arbitrarily small positive heading gains. Order the axes so \(h_1=Z+u>h_2=Z-v>0\) with \(u,v>0\), and set \(x=q^2\in(0,1)\). By continuity the zero-gain normal polynomial has no root in the open right half plane, so its coefficient of \(s\) is nonnegative. From the normal matrix in Supplement~C this coefficient is \(d(u-v)x+2x^2-3\). Since \(dZ=1-x\),
+\[
+ \frac{h_1}{h_2}=1+\frac{u+v}{Z-v}
+ >1+\frac{u-v}{Z}\ge1+\frac{3-2x^2}{x(1-x)}\ge7+2\sqrt3 .
+\]
+The last inequality follows from
+\(3-2x^2-(6+2\sqrt3)x(1-x)=(\sqrt3-(1+\sqrt3)x)^2\).
+This is a necessary bound for the specified construction near zero heading gain.

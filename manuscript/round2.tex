@@ -1,0 +1,119 @@
+% Sharp local rate test and an additional global condition for the same interpolant.
+\section{Gain and heading tests for partial transport}\label{app:partial}
+
+\paragraph{Previous statements and enhancements.}
+The previous held-rate criterion assumes equal horizontal damping. Proposition~\ref{supp:rate} allows independent positive \(h_1,h_2\) and determines the exact unstable band, its boundary and the number of unstable modes. The previous global test uses the eventual bound \(Z\le 2/d+o(1)\) in the horizontal damping. Proposition~\ref{supp:corners} adds a shifted-storage certificate for the whole original interpolation. Taking either global condition preserves the previous sufficient set and strictly enlarges it. Both propositions retain the original parameter \((\tau,\sigma)\), the same gains at the correct estimate and the original ideal-field model when nominal convergence is asserted.
+
+\subsection{Exact held-rate criterion with independent damping}
+
+For \(K=\operatorname{diag}(k_1,k_2)\), put \(q_k=\sqrt{k_2/k_1}\).
+The horizontal velocity yaw operator has entries
+\[
+T_\sigma=\begin{pmatrix}0&-a\\ b&0\end{pmatrix},
+\qquad a=(1-\sigma)q_k+\sigma,\quad b=(1-\sigma)/q_k+\sigma .
+\]
+In the result below \(D=\operatorname{diag}(h_1,h_2)\) and all four gains are positive. A constant imposed rate \(c\) means a yaw rotation at the upright state. The claimed stability refers to the tilt and velocity transverse to its yaw phase.
+
+\begin{proposition}\label{supp:rate}
+For any \(\tau,\sigma\in[0,1]\) and \(d>0\), set \(x=c^2\) and
+\begin{equation}\label{eq:p0}
+p_0(x)=(k_1-bx)(k_2-ax)+h_1h_2x .
+\end{equation}
+The upright tilt and velocity modes are Hurwitz exactly when \(p_0(x)>0\).
+At \(p_0<0\) there is exactly one unstable mode, a positive real eigenvalue. At \(p_0=0\) there is a simple zero eigenvalue and the other transverse eigenvalues are strictly stable. Stability at every constant rate is equivalent to
+\begin{equation}\label{eq:allrho}
+h_1h_2>(\sqrt{a k_1}-\sqrt{b k_2})^2 .
+\end{equation}
+If the inequality is reversed strictly, \(p_0\) has two positive roots and the interval between them is the exact instability band in \(c^2\). At equality a double root in \(c^2\) gives the only neutral rate magnitude.
+\end{proposition}
+
+\paragraph{Proof.}
+The upright horizontal linearization in \((p,e)\) is
+\[
+\mathcal A_c=\begin{pmatrix}cJ&K\\ -I&-D+cT_\sigma\end{pmatrix}.
+\]
+The term \(\tau ZK e\) has zero derivative there, and the separate vertical eigenvalue is \(-d\). Eliminate \(p\) from the eigenvalue equations to obtain the two-by-two pencil \((sI-cJ)(sI+D-cT_\sigma)+K\). Its determinant is
+\[
+(s^2+h_1s+k_1-bx)(s^2+h_2s+k_2-ax)
+ +x\big((1+a)s+h_2\big)\big((1+b)s+h_1\big).
+\]
+The substitution uses the invertible off-diagonal block \(-I\), so the determinant is the full horizontal characteristic polynomial, including multiplicities.
+Write \(H=h_1+h_2\), \(\mu=h_1h_2\), \(s_k=k_1+k_2\),
+\(u_k=h_1k_2+h_2k_1\) and \(v_k=h_1k_1+h_2k_2\).
+The coefficients after the leading term in the quartic are
+\[
+a_1=H,\quad a_2=\mu+s_k+(1+ab)x,\quad
+a_3=u_k+Hx,\quad a_4=p_0(x).
+\]
+Its second and third Hurwitz determinants are
+\begin{align*}
+\Delta_2 &= H\mu+v_k+Habx,\\
+\Delta_3 &=H\mu u_k+\mu(k_1-k_2)^2+
+ Hx\big(v_k+ab\,u_k+H(ak_1+bk_2)\big).
+\end{align*}
+In the second identity, \(u_kv_k-H^2k_1k_2=\mu(k_1-k_2)^2\). The first three determinants are strictly positive for \(x\ge0\). The fourth is \(p_0\Delta_3\). The Routh column \(1,H,\Delta_2/H,\Delta_3/\Delta_2,p_0\) also gives exactly one right-half-plane root when \(p_0<0\), which is real by conjugacy. If \(p_0=0\), factor out \(s\). The remaining cubic has positive coefficients and \(a_1a_2>a_3\), hence is Hurwitz. The scalar quadratic in \(x\) has leading term \(ab>0\), constant term \(k_1k_2>0\), and linear coefficient \(\mu-ak_1-bk_2\). It is positive on \(x\ge0\) exactly when that coefficient exceeds \(-2\sqrt{abk_1k_2}\), which proves \eqref{eq:allrho}. At the threshold the quadratic has its double root at \(\sqrt{k_1k_2/(ab)}\). Below the threshold the two distinct roots are positive. \(\square\)
+
+At \(\sigma=0\), \(a k_1=b k_2=\sqrt{k_1k_2}\), so yaw matching alone is sufficient for this local property at all constant rates and for every retained horizontal fraction. At \(\tau=0,\sigma=1\), cancellation of horizontal transport alone leaves the exact criterion \(h_1h_2>(\sqrt{k_1}-\sqrt{k_2})^2\) for all held rates. For the Tank gains at \(c=2\), \(p_0=(5-8\sigma)(3+8\sigma)/3\). The crossing at \(\sigma=5/8\) is therefore a simple real loss of tilt stability.
+
+\subsection{Four corner tests for a shifted storage}
+
+Let \(K=K^\top\succ0\), \(d>0\), and \(D\) obey the original compatibility condition \(\operatorname{Sym}(KD)\succ0\).
+Let \(n=(p,z)=Qe_3\), \(E=(e,Z)\), \(\Omega_h=(JKe,0)\), and \(\Omega=\Omega_h+ce_3\).
+The interpolated velocity equation is
+\(\dot E=\tau\Omega_h\times E+(cT_\sigma e,0)+e_3-n-\operatorname{diag}(D,d)E\).
+For \(\bar c\ge0\), define
+\[
+\Xi=T_\sigma-J,\qquad L_0=D-dI-K/d,\qquad A_0=\beta dK-L_0,\qquad
+\ell=\frac{1-\tau}{d}.
+\]
+
+\begin{proposition}\label{supp:corners}
+Suppose some \(\beta>0\) satisfies the four strict inequalities
+\begin{equation}\label{eq:corners}
+(A_0-\ell qK+\nu\bar c\,\Xi)^\top(A_0-\ell qK+\nu\bar c\,\Xi)
+\ \prec\ 4\beta d^2K ,
+\qquad q\in\{0,2\},\quad \nu\in\{-1,1\}.
+\end{equation}
+Then for every steering signal with \(|c|\le\bar c\) the tilt and velocity approach one of the two poles, with \(p,e\to0\) and \(Z\to(1-z)/d\).
+If \(c=-\lambda(JB_h)^\top(QB)_h\), \(\lambda>0\), \(\|B\|=1\), \(B_h\ne0\) and \(\bar c\ge\lambda\|B_h\|\), the desired state is locally exponentially and almost-globally asymptotically stable. Conversely, these four inequalities are necessary for uniform strict quadratic dissipation of the shifted storage below when the algebraic variables \((\delta,e)\) are tested independently at each feasible \((n,c)\).
+\end{proposition}
+
+\paragraph{Proof.}
+Set \(G=e_3-n=(-p,1-z)\), \(\delta=E-G/d\), and \(q=1-z\). Using \(\Omega_h\times e_3=(Ke,0)\) gives
+\[
+\dot G=\Omega\times G-(Ke,0),\qquad
+\dot\delta=(\tau\Omega_h+ce_3)\times\delta-d\delta-(L_0 e,0)
+             -\ell\,\Omega_h\times G+(c\Xi e,0).
+\]
+For \(V=\frac12\|\delta\|^2+\beta(1-z)\), use \(p=d(\delta_h-e)\),
+\(\dot q=p^\top Ke\), and \(\Omega_h\times G=(qKe,p^\top Ke)\). It follows that
+\[
+\dot V=-d\|\delta\|^2-\beta d\, e^\top Ke+\delta^\top M(q,p,c)e,\qquad
+M(q,p,c)=\begin{pmatrix}
+A_0-\ell qK+c\Xi\\
+-\ell p^\top K
+\end{pmatrix}.
+\]
+For independently tested \(\delta,e\) the Schur complement gives strict dissipation precisely when \(M^\top M\prec 4\beta d^2K\). Fix \(q,c,e\). On \(\|p\|^2=q(2-q)\) the maximum of \(|p^\top Ke|^2\) is \(q(2-q)\|Ke\|^2\), by Cauchy--Schwarz with equality when \(p\) is parallel to \(Ke\). Thus the largest possible \(\|M e\|^2\) is
+\[
+\|(A_0+c\Xi-\ell qK)e\|^2+\ell^2 q(2-q)\|Ke\|^2
+=\Big(1-\frac q2\Big)\|(A_0+c\Xi)e\|^2
+  +\frac q2\|(A_0+c\Xi-2\ell K)e\|^2 .
+\]
+This is affine in \(q\). Each endpoint squared norm is convex in \(c\) and attains its maximum on \([-\bar c,\bar c]\) at an endpoint. It follows that the four corner tests exactly characterize uniform strict dissipation for this form.
+
+The storage \(V\) is proper in \(E\) on \(\SO\times\mathbb R^3\), and compactness of the parameter set \((n,c)\) gives \(\dot V\le-m(\|\delta\|^2+\|e\|^2)\) for some \(m>0\). All trajectories are forward complete under bounded measurable steering, since \(V\) bounds \(E\) and the attitude space is compact. Put \(U=\|\delta\|^2+\|e\|^2\). The displayed equations and \(p=d(\delta_h-e)\) give \(|\dot U|\le C U\) on each storage sublevel. Integrability from the storage inequality then yields \(U\to0\). This forces \(p\to0\), \(z\to1\) or \(-1\), and \(Z\to(1-z)/d\). With \(c\) supplied by the ideal field, use the regular yaw chart near either pole. Take the base attitude to be \(I\) at the upright pole and the half-turn about \(B_h\) at the inverted pole. Both pole laws are \(\dot\psi=-\lambda\|B_h\|^2\sin\psi\) in their respective charts. Along a trajectory near the limiting pole the scalar equation has a perturbation tending to zero, since \(p,e\to0\). For sufficiently late times the boundary of any small neighborhood of the stable zero points inwards, and both boundaries of a neighborhood of the unstable zero point outwards. The sign between these neighborhoods drives any exiting trajectory towards the stable zero. Shrinking the neighborhoods proves convergence to one of the two corresponding phases.
+
+In the five normal coordinates \((\delta,p)\), the Hessian of \(V\) has five positive directions at the upright pole and three positive and two negative directions at the inverted pole. Its quadratic derivative is strictly negative definite, since \((\delta,p)\mapsto(\delta,e)\) is invertible and the four-corner inequality holds at the pole with \(c=0\). A definite Lyapunov derivative excludes imaginary-axis normal eigenvalues. Integrating the same quadratic derivative on the stable and unstable subspaces gives a positive form on the first and a negative form on the second. Thus the upright normal dynamics is Hurwitz and the inverted normal dynamics has two unstable directions. The yaw linearization is triangular with respect to the normal variables and supplies the nonzero scalar eigenvalue \(\mp\lambda\|B_h\|^2\) at \(\psi=0,\pi\), respectively. All undesired equilibria are hyperbolic saddles. Their stable sets are null by the stable manifold theorem, whereas the desired equilibrium is locally exponentially stable. \(\square\)
+
+\paragraph{Strict extension of the previous sufficient set.}
+The older criterion compares the symmetrized \(HDH^{-1}\) with \(2\tau K/d\) and with \(\pm\sigma\bar c\,\operatorname{Sym}(HJH^{-1}-J)\), where \(H=K^{1/2}\). Retain it as an alternative to \eqref{eq:corners}. To see that the union is strict even for anisotropic positive diagonal tuning and one correction only, use
+\[
+(\tau,\sigma)=(1,0),\quad
+K=\operatorname{diag}(1,36/25),\quad D=\operatorname{diag}(3/2,2),\quad
+d=\bar c=1,\quad\beta=1/2 .
+\]
+The old test fails on both diagonal entries. In the new test, \(\ell=0\) and the matrices \((A_0\pm\bar c\,\Xi)K^{-1/2}\) are
+\(\bigl(\begin{smallmatrix}1&\mp1/6\\\mp1/6&29/30\end{smallmatrix}\bigr)\).
+Their spectral norm is at most \(7/6<\sqrt{2}=2d\sqrt{\beta}\).
+This gives almost-global convergence with yaw matching alone for any nonvertical ideal reference of strength \(\lambda\|B_h\|\le1\). The strict inequalities persist under small gain perturbations. At \((1,1)\), \eqref{eq:corners} recovers the earlier shifted test for the original observer. At \((0,0)\), the matched-transport proof remains independent of the heading-rate magnitude. Together with the nominal counterexamples, these results delimit uniform necessity across all gains and sufficiency at specified gains.

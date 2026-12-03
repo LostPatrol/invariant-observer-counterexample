@@ -1,0 +1,214 @@
+% Systems & Control Letters short manuscript using Elsevier's elsarticle class.
+\ifdefined\ReviewLayout
+  \documentclass[preprint,12pt,nopreprintline]{elsarticle}
+\else
+  \documentclass[final,5p,times,twocolumn]{elsarticle}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\biboptions{sort&compress}
+
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\journal{Systems \& Control Letters}
+\hypersetup{pdftitle={Attracting error cycles and common transport in velocity-aided invariant observation}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Attracting error cycles and common transport in velocity-aided invariant observation}
+
+\begin{abstract}
+The body-velocity-aided invariant observer of Bonnabel, Martin and Rouchon can have an attracting periodic error even when the correct estimate is locally exponentially stable. We certify simultaneous gain and magnetic-direction perturbations of an existing oblique-field cycle. A horizontal-field spin with reduced damping disparity has a certified crossing of a conjugate Floquet pair. Two velocity corrections give attitude tilt and the scaled velocity error a common skew transport and recover nominal almost-global convergence at the original local tuning. For partial correction, a shifted storage reduces a global convergence test to four gain and heading-rate inequalities. An exact constant-rate criterion identifies the unstable band for independent horizontal damping gains. A matched-gain underwater replay illustrates the tilt response across the lower rate threshold.
+\end{abstract}
+
+\begin{keyword}
+Invariant observers \sep Velocity-aided attitude \sep Periodic orbits \sep Almost-global stability \sep Validated numerics
+\end{keyword}
+\end{frontmatter}
+\raggedbottom
+
+\section{Introduction}
+
+Body-frame velocity assists attitude estimation during sustained acceleration, when specific force alone does not determine gravity. The observer of Bonnabel, Martin and Rouchon (BMR) gives autonomous attitude and velocity errors and permits independent horizontal gains. Their Theorem~6 is local and is followed by a conjecture of almost-global convergence \cite{bonnabel2008}. Hua, Martin and Hamel established almost-global convergence and magnetic decoupling for modified axisymmetric designs with the same sensing modalities \cite{hua2016}. This leaves a question about the original correction itself. Can its locally stabilizing gains produce a persistent, attracting error in the ideal sensor model?
+
+Body-velocity observers can also pre-estimate the gravity direction before enforcing the attitude constraint \cite{benallegue2023}. A reduced measurement model with Pitot aiding requires a different observability argument and can be treated by Riccati and equivariant designs \cite{deoliveira2024}. Hybrid attitude observers address intermittent vector measurements \cite{wang2024}. For inertial navigation, equivariant and synchronous formulations derive observer architectures from different symmetry choices \cite{fornasier2025,vangoor2025,vangoor2026}. Here the starting gains and the invariant residuals are fixed. The objective is to determine how the correction transports a finite error, and how that transport affects the basin of the correct estimate.
+
+We obtain an anisotropic parameter neighborhood of a certified periodic attractor with a uniform bound on its transverse return. An exact spin and its saddle-node construction expose the role of horizontal transport. We then preserve the gain map and alter two velocity terms. The resulting observer converges almost globally with an ideal field. A four-corner test identifies fixed gains and heading conditions under which partial correction suffices, while an exact held-rate test distinguishes local tilt stability from the global claim.
+
+\section{Observer and interpolation}\label{sec:model}
+
+Let \(R,\hat R\in\SO\) be body-to-inertial rotations and \(v,\hat v\in\R^3\) body velocities. The sensor inputs are body angular rate \(\omega\), specific acceleration \(a\), body velocity \(v\) and \(b_m=R^\top B\), where \(B\) is a unit inertial field with nonzero horizontal projection \(B_h\). Let \(e_3\) point down and \(g>0\). The plant has \(\dot R=R[\omega]_\times\), \(\dot v=v\times\omega+a+gR^\top e_3\), where \([x]_\times y=x\times y\). Set
+\[
+\begin{gathered}
+Q=\hat RR^\top,\quad E=\hat R(\hat v-v)/g=(e,Z),\\
+n=Qe_3=(p,z),\qquad J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\end{gathered}
+\]
+The journal's residuals in equation (31) are \(gE\) and \(B-QB\). Differentiating \(E\) cancels the two body-rate terms. The matrix angular correction is twice the vector part of the left quaternion correction. The resulting original dynamics are
+\begin{align}
+\dot Q&=[\Omega]_\times Q,\quad
+\dot E=\Omega\times E+e_3-Qe_3-NE, \label{eq:bmr}\\
+\Omega&=(JKe,c),\quad c=-\lambda(JB_h)^\top(QB)_h,\quad N=\diag(D,d),\nonumber\\
+K&=2g\diag(M_{21},M_{12}),\quad D=\diag(N_{11},N_{22}),\nonumber\\
+d&=N_{33},\qquad\lambda=2\lambda_{\rm BMR}.\nonumber
+\end{align}
+The two tilt polynomials at \((I,0)\) are \(s^2+h_i s+k_i\), and the other eigenvalues are \(-d\) and \(-\lambda\|B_h\|^2\). Here \(K=\diag(k_1,k_2)\) and \(D=\diag(h_1,h_2)\). Supplement~A gives the full derivation and yaw row from equation (31), including the tilt coupling for \(B_y\ne0\).
+
+Write \(H=K^{1/2}\), \(\Omega_h=(JKe,0)\), and for \(\tau,\sigma\in[0,1]\) use
+\[
+T_\sigma=(1-\sigma)H^{-1}JH+\sigma J .
+\]
+The interpolation replaces the velocity transport with \(\tau\Omega_h\times E+(cT_\sigma e,0)\). Thus
+\begin{align}
+\dot p&=zKe+cJp,\quad \dot z=-p^\top Ke,\nonumber\\
+\dot e&=(\tau ZK-D)e-p+cT_\sigma e,\quad
+\dot Z=1-z-dZ-\tau e^\top Ke. \label{eq:interpolation}
+\end{align}
+The original injection is \((1,1)\). At \((0,0)\), the added terms in the inertial velocity innovation are
+\(-\Omega_h\times E+(c(H^{-1}JH-J)e,0)\).
+They depend on measured residuals and are quadratic at the correct estimate, so both designs have identical nominal linearization and local velocity-noise-to-tilt transfer.
+
+\section{Attracting cycles at positive gains}\label{sec:cycles}
+
+\subsection{An eight-parameter certificate}
+For unit fields use the stereographic chart
+\[
+B(u,v)=\frac{(2u,2v,u^2+v^2-1)^\top}{1+u^2+v^2}.
+\]
+The central vector of gains and chart coordinates is
+\(\theta_0=(1/20,10,2,1/20,3/20,5,1/3,0)\), ordered as \((k_1,k_2,h_1,h_2,d,\lambda,u,v)\).
+
+\begin{theorem}\label{thm:box}
+Allow independent relative gain changes with half-widths
+\[
+ (2^{-16},2^{-18},2^{-18},2^{-13},2^{-16},2^{-18}),
+\]
+and absolute changes \(|u-1/3|\le2^{-22}\) and \(|v|\le17\cdot2^{-26}\). At every parameter, \eqref{eq:bmr} has a transversely exponentially attracting cycle analytically continued from the central cycle. Its least period lies in \([7.53392,7.53401]\,\mathrm{s}\). In each of 17 slabs covering this box, a section norm gives a squared derivative bound below \(0.95\) for one turn.
+\end{theorem}
+
+\begin{proof}
+On the 256-node mesh, hold one phase coordinate fixed at each section and solve for its flight time together with its five physical coordinates. In each \(v\)-slab, interval Taylor jets bound the shooting map about a local affine predictor in a weighted maximum norm. Strict inclusion of an enclosed root in its neighbor's cube across the entire shared face joins the branches. Quaternion norm, the arrival signs and whole-step separation certify closure and the least physical period.
+
+For transverse attraction, a periodic frame groups the projected return variations into two and three components. Outward bounds on the four block norms give a nonnegative comparison matrix for each pair of flights. Their product bounds the one-turn return and gives the squared bound below \(0.95\). Supplement~J gives the margins and the connection with the original central certificate. Validated continuation using variational enclosures also appears in other settings \cite{gimeno2023}.
+\end{proof}
+
+The field box includes simultaneous deviations of \(2.45\cdot10^{-5}\) degrees in the angle to \(-e_3\) and \(4.34\cdot10^{-5}\) degrees in azimuth, as well as a spherical cap of radius \(2.29\cdot10^{-5}\) degrees. The correct equilibrium remains locally exponentially stable, and the periodic attractor has a distinct basin of positive measure. The rescaling \(Q_s(t)=Q(st)\), \(E_s(t)=E(st)/s\) takes \(K\) to \(s^2K\) and \(D,d,\lambda\) to \(sD,sd,s\lambda\), giving cases at every prescribed positive central heading gain.
+
+\subsection{Exact spins and a Floquet crossing}
+The first horizontal-field cycle has \(K=I\), \(D=\diag(75/8,1/8)\) and \(d=40/27\). Set \(p_*=(6,1)^\top/\sqrt{37}\), \(z_*=0\), \(e_*=(2/3)Jp_*\), and \(Z_*=3/8\), and take \(B_z=0,\ JB_h=p_*\). Along the circle \(Qe_3=(p_*,0)\), the yaw correction vanishes because \(QB\) is orthogonal to \((p_*,0)\). The reduced state is stationary and the full attitude spins at rate \(-2/3\) about \((p_*,0)\), with least period \(3\pi\). The transverse variational equation is \(A+\lambda b u(t)^\top C\), with \(\|u(t)\|=1\) and \(A,b,C\) defined in Supplement~E. A rational positive definite \(S\) satisfies
+\[
+-A^\top S-SA-C^\top C-\tfrac1{25}Sbb^\top S\succ I/1500 .
+\]
+Completing the square in the \(\lambda\)-dependent term proves attraction for \(0<\lambda\le1/5\).
+
+\begin{theorem}\label{thm:less-damping}
+Take \(K=I\), \(D=\diag(95/6,17/30)\), \(d=9/10\), \(B_z=0\) and \(JB_h=p_*=(15,2)^\top/\sqrt{229}\). The invariant spin at \(z_*=0,\ e_*=Jp_*/2,\ Z_*=5/6\) has least period \(4\pi\). It attracts transversely at an exponential rate for \(0<\lambda<\lambda_*\) and is unstable for \(\lambda_*<\lambda\le1/4\), where \(0.244004<\lambda_*<0.244005\) is a simple conjugate-pair crossing.
+\end{theorem}
+
+At \(1/5\) the transverse spectral radius lies in \([0.90628729,0.90628757]\). The weak-axis dimensionless damping increases from \(1/16\) to \(17/60\), and the ratio falls from \(75\) to \(475/17\). Both tunings have an overdamped axis. A free unit heading direction can destabilize the normal model for \(\lambda>1/21\). Supplement~E.1 retains the actual phase in a signed return polynomial and verifies the positive crossing slope.
+
+The same mechanism gives a fold family. At zero heading gain let \(r_i=h_i/k_i\) and order \(r_1>r_2\). For \(\tau>0\), equatorial rotations correspond to roots in \(r_2<W<r_1\) of
+\[
+1-\frac{dW}{\tau}-\frac{\tau}{r_1-r_2}
+\left(\frac{1}{k_1(r_1-W)}+\frac{1}{k_2(W-r_2)}\right)=0,\qquad W=\tau Z.
+\]
+Strict concavity gives two levels, a double level, or no level. For \(K=I\) the family
+\((h_1,h_2,d)=\sqrt{\tau}(261/28,1/14,140/81)\)
+has a double level with a Hurwitz complementary quartic. The reduced zero eigenvalue yields a simple unit return multiplier. The scalar derivatives with respect to \(d\) and twice in the neutral direction are nonzero, so the saddle-node persists for small heading gain and any fixed nonvertical unit field. The attracting cycle lies on the lower-level branch at zero gain. Supplements~C--D give the diagonal existence boundary and the first derivative of the magnetic fold.
+
+\section{Common transport and fixed-gain tests}\label{sec:matched}
+
+\begin{theorem}\label{thm:matched}
+Let \(K=K^\top\succ0\), \(d>0\), and \(\operatorname{Sym}(KD)\succ0\).
+For \((\tau,\sigma)=(0,0)\), tilt and velocity converge to a pole for every locally integrable prescribed yaw rate, and tilt has a rate-independent exponential estimate on storage sublevels below the inverted value. With an ideal nonvertical field the correct state is almost-globally asymptotically and locally exponentially stable. Within \eqref{eq:interpolation}, this is the unique pair guaranteeing nominal almost-global convergence for every positive diagonal tuning and every nonvertical field, for any prescribed \(\lambda>0\).
+\end{theorem}
+
+\begin{proof}
+With \(w=He\), \(A=HDH^{-1}\) and \(C=cJ\), the two horizontal variables satisfy \(\dot p=zHw+Cp\), \(\dot w=-Hp-Aw+Cw\). Both skew terms cancel on differentiating \(V=1-z+\|w\|^2/2+\epsilon p^\top w\), leaving
+\[
+\dot V=-w^\top Aw+\epsilon(z w^\top Hw-p^\top Hp-p^\top Aw).
+\]
+For small \(\epsilon>0\) this is uniformly bounded above by \(-\kappa(\|p\|^2+\|w\|^2)\), \(\kappa>0\). The vertical error then obeys a stable scalar filter. The tilt approaches a pole, and at each pole the ideal heading law is sinusoidal. The undesired upright phase and the two inverted equilibria are saddles. Their stable sets have measure zero. Supplement~F gives the rate bound and the normal inertia calculation.
+
+For every \(\tau>0\), the scalar-stiffness fold family has an attracting positive-gain cycle and makes \(T_\sigma=J\) for all \(\sigma\). At \(\tau=0,\sigma>0\), a tilted spin is attracting in a near-vertical-field limit at \(K=\diag(1,36)\), \(D=\sigma\diag(5/9,30)\), \(d=1\). Its transverse Hurwitz determinants are positive throughout \(0<\sigma\le1\). The limiting rate is the smooth limit of ideal nonvertical fields at rescaled heading gain, so hyperbolicity continues the cycle. Exact time rescaling gives the obstruction at any prescribed \(\lambda>0\). See Supplement~G.
+\end{proof}
+
+\subsection{A four-corner convergence test}
+
+For partial transport and a bound \(|c|\le\bar c\), use
+\(\Xi=T_\sigma-J\), \(L_0=D-dI-K/d\), \(A_0=\beta dK-L_0\) and \(\ell=(1-\tau)/d\).
+
+\begin{proposition}\label{prop:corners}
+With the gain class of Theorem~\ref{thm:matched}, suppose some \(\beta>0\) satisfies
+\begin{equation}\label{eq:corners}
+(A_0-\ell qK+\nu\bar c\,\Xi)^\top(A_0-\ell qK+\nu\bar c\,\Xi)\prec4\beta d^2K
+\end{equation}
+for \(q=0,2\) and \(\nu=\pm1\). Then the tilt and velocity approach a pole for any \(|c|\le\bar c\). When \(\bar c\ge\lambda\|B_h\|\), ideal heading feedback gives nominal almost-global asymptotic and local exponential stability.
+\end{proposition}
+
+\begin{proof}
+Put \(G=e_3-n\), \(\delta=E-G/d\), \(q=1-z\), and \(V=\|\delta\|^2/2+\beta q\). Then
+\[
+\dot V=-d\|\delta\|^2-\beta d\,e^\top Ke+\delta^\top
+\begin{pmatrix}A_0+c\Xi-\ell qK\\-\ell p^\top K\end{pmatrix}e .
+\]
+For fixed \(q,c,e\), the largest possible squared norm of the mixed term's matrix times \(e\) is
+\(\|(A_0+c\Xi-\ell qK)e\|^2+\ell^2 q(2-q)\|Ke\|^2\), using the tilt sphere. This expression is affine in \(q\) because the quadratic terms cancel. At \(q=0,2\) it is convex in \(c\). Thus the four corner inequalities give uniform strict dissipation in \((\delta,e)\). Pole convergence and the hyperbolic saddle argument follow using \(p=d(\delta_h-e)\), as shown in Supplement~K.
+\end{proof}
+
+The shifted test complements the sufficient bound based on \(Z\le2/d+o(1)\). For example, with yaw matching alone \((1,0)\), take \(K=\diag(1,36/25)\), \(D=\diag(3/2,2)\), \(d=\bar c=1\), and \(\beta=1/2\). The earlier damping margins \(h_i-2k_i/d\) are negative, while the corner matrices normalized by \(K^{-1/2}\) have norm at most \(7/6<\sqrt{2}\). The union of the two tests therefore enlarges the nominal convergence region without changing local tuning.
+
+\subsection{An exact held-rate test}
+
+Let \(K,D\) have positive diagonal entries. For fixed \(c\), put \(x=c^2\), \(a=(1-\sigma)\sqrt{k_2/k_1}+\sigma\), \(b=(1-\sigma)\sqrt{k_1/k_2}+\sigma\).
+\begin{proposition}\label{prop:rate}
+At any \(\tau\), the upright tilt and velocity modes under the held rate are Hurwitz exactly when
+\begin{equation}\label{eq:rate}
+(k_1-bx)(k_2-ax)+h_1h_2 x>0 .
+\end{equation}
+At a negative value there is one positive real eigenvalue. At zero there is a simple zero eigenvalue. Stability at every held rate is equivalent to \(h_1h_2>(\sqrt{ak_1}-\sqrt{bk_2})^2\).
+\end{proposition}
+
+\begin{proof}
+Eliminate \(p\) from the upright eigenvalue problem to obtain \((sI-cJ)(sI+D-cT_\sigma)+K\). Its determinant has constant term \eqref{eq:rate} and the first three Hurwitz determinants are positive. In particular, if \(H_d=h_1+h_2,\ \mu=h_1h_2,\ u_k=h_1k_2+h_2k_1,\ v_k=h_1k_1+h_2k_2\), the third is
+\[
+H_d\mu u_k+\mu(k_1-k_2)^2+
+H_dx\{v_k+ab u_k+H_d(ak_1+bk_2)\}.
+\]
+The Routh column and the scalar minimum of the constant term give the result. Supplement~K treats the neutral boundary explicitly.
+\end{proof}
+
+Matching yaw alone makes \(ak_1=bk_2\), which guarantees the local property for all held rates. With horizontal cancellation alone the condition for all such rates is \(h_1h_2>(\sqrt{k_1}-\sqrt{k_2})^2\). These local conditions and Proposition~\ref{prop:corners} address distinct stability questions at specified gains.
+
+\section{Matched-gain comparison}
+In the ideal model a common perturbed initial state near the central shooting orbit gives persistent \(51.1^\circ\)--\(127.0^\circ\) tilt oscillation over the final 15 s of a 240 s integration of the original observer. At the same gains the corrected estimate reaches \(0.46^\circ\) full attitude error and \(0.040\,\mathrm{m\,s}^{-1}\) velocity error. The executable trace accompanies the certificate.
+
+For a measured tilt comparison, we use the Tank Dataset \texttt{short\_test} sequence \cite{xu2026}. All four variants receive the same gyroscope and accelerometer samples and held three-component DVL velocity with extrinsic and lever-arm compensation. AprilTag optical poses establish the gravity frame and initial attitude and provide the scoring reference. The heading input is disabled in the control and set to a software-injected \(2\,\mathrm{rad\,s}^{-1}\) throughout the stress replay. The four variants use \(K=\diag(1,9), D=I, d=1.2\). For these gains, the left-hand side of \eqref{eq:rate} becomes \((5-8\sigma)(3+8\sigma)/3\), so upright tilt loses stability at \(\sigma=5/8\). Horizontal cancellation alone has a stable nonzero tilt of \(54.96^\circ\) in the ideal forced model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/tank.pdf}
+\caption{Measured tilt replay scored against optical pose. The dashed horizontal level gives the predicted tilted branch under horizontal cancellation alone. Both cases use identical IMU and DVL channels.}
+\label{fig:tank}
+\end{figure}
+
+The final 3 s tilt RMS under \(2\,\mathrm{rad/s}\) injection is \(40.65^\circ\) for the original, \(54.68^\circ\) for horizontal cancellation, \(0.74^\circ\) for yaw matching and \(0.75^\circ\) for both corrections. All four are about \(0.65^\circ\) with the rate disabled. Around the original lower threshold \(1.0705\,\mathrm{rad/s}\), the projected response to paired initialization perturbations at 3 s is \(0.748\) of its initial value at \(1.00\,\mathrm{rad/s}\) and \(1.269\) at \(1.15\,\mathrm{rad/s}\). Supplements~H--I give the tilted branch and replay protocol.
+
+\section{Conclusion}
+Positive local gains allow attracting periodic error in the BMR observer, including a horizontal-field spin with a finite heading-gain stability crossing. Common transport restores nominal almost-global convergence and preserves the local gain map. The shifted and held-rate criteria assess when a single correction suffices at a given tuning.
+
+\section*{Data availability}
+The accompanying archive contains the proof supplement, input provenance, certificate source and outputs, and the comparison scripts. Tank replay uses the original distributed data channels under the dataset's license.
+
+\section*{Verification}
+Lean checks algebra and rational margin pivots for the \(3\pi\) spin, the held-rate polynomial and Hurwitz signs, and fixed-point and cyclic metric implications for the original uniform tube. Outward-rounded verifiers cover the \(4\pi\) crossing and expanded parameter box. Supplement~L gives the scope.
+
+\balance
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

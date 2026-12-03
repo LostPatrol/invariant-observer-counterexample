@@ -1,0 +1,516 @@
+% Full derivations and reproduction protocol for the companion manuscript.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=0.90in,vmargin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\evert}{e_3}
+\newcommand{\bx}[1]{[#1]_\times}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\thesection}{\Alph{section}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+
+\title{Proof Supplement\\[3pt]\large Attracting Error Cycles and Common Transport\\ in Velocity-Aided Invariant Observation}
+\author{}
+\date{}
+\hypersetup{pdftitle={Proof Supplement: Attracting Error Cycles and Common Transport}}
+
+\begin{document}
+\maketitle
+
+\section{Journal equation and gain correspondence}
+We use the journal version of Bonnabel, Martin, and Rouchon (BMR), Section~IV-C, in particular equations~(22), (25)--(26), and (31), and the gain matrices on p.~2524 \cite{bonnabel2008}. A unit Hamilton quaternion \(q\) acts by \(x\mapsto q*x*q^{-1}\) on pure quaternions. The rotations \(R\) and \(\hat R\) are body to inertial. The journal variables \(\eta_q=\hat q*q^{-1}\) and \(\eta_v=q*(\hat v-v)*q^{-1}\) represent \(Q=\hat R R^\top\) and \(R(\hat v-v)\).
+
+The residuals of (31) in vector notation are
+\[
+E_v=\hat R(\hat v-v)=Q\eta_v=gE,\qquad
+E_b=B-\hat R b_m=B-QB .
+\]
+The left quaternion correction is the pure quaternion with vector part \(\gamma=\bar{\mathcal L}_v^qE_v+\bar{\mathcal L}_b^q E_b\). The gain matrices are
+\[
+\bar{\mathcal L}_v^q=
+\begin{pmatrix}
+0&-M_{12}&0\\ M_{21}&0&0\\ 0&0&0
+\end{pmatrix},
+\quad
+\bar{\mathcal L}_b^q=
+\begin{pmatrix}
+0&0&0\\0&0&0\\ -\lambda_{\rm BMR} B_2&\lambda_{\rm BMR} B_1&0
+\end{pmatrix},
+\quad
+\bar{\mathcal L}_v^v=-N,\quad \bar{\mathcal L}_b^v=0 .
+\]
+Since the attitude equation contains \(\gamma*\hat q\), the angular correction is \(\Omega=2\gamma\), by the quaternion commutator identity on pure quaternions. In the velocity innovation, the correction in inertial coordinates is \(U=-N E_v\). Specifically,
+\[
+\dot{\hat R}=\hat R\bx{\omega}+\bx{\Omega}\hat R,\qquad
+\dot{\hat v}=\hat v\times\omega+a+\hat R^\top(g\evert+U).
+\]
+Subtract the plant velocity equation and differentiate \(gE=\hat R(\hat v-v)\). The term \(\hat R\bx{\omega}(\hat v-v)\) cancels \(\hat R((\hat v-v)\times\omega)\). Thus
+\[
+\dot Q=\bx{\Omega}Q,\qquad
+g\dot E=\Omega\times(gE)+g\evert-gQ\evert+U .
+\]
+Equivalently, differentiating \(R(\hat v-v)\) gives \(\dot\eta_v=Q^\top(g\evert+U)-g\evert\), which is the journal's equation~(26) at these gains. For \(E=(e,Z)\), \(e\in\R^2\), let \(J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]\). The gain map and attitude rate are
+\[
+\begin{gathered}
+K=2g\,\diag(M_{21},M_{12}),\quad D=\diag(N_{11},N_{22}),\quad
+d=N_{33},\quad \lambda=2\lambda_{\rm BMR},\\
+N=\diag(D,d),\quad \Omega=(JKe,c),\qquad
+c=-\lambda(JB_h)^\top(QB)_h .
+\end{gathered}
+\]
+
+Let \(Q=I+\bx{r}+O(\|r\|^2)\). The horizontal tilt projection \(p=(Q\evert)_h\) is \(-Jr_h\) to first order. The horizontal linearization is \(\dot p=Ke\), \(\dot e=-p-De\), and \(\dot Z=-dZ\). Using \((r\times B)_h=r_3JB_h-B_3 Jr_h\) gives
+\begin{equation}
+\dot r_3=\lambda B_3(B_1r_1+B_2r_2)-\lambda\|B_h\|^2 r_3 .
+\label{eq:yawrow}
+\end{equation}
+In the journal's infinitesimal quaternion coordinates the same row uses \(r=2\,\delta\eta_q\). Compared with the printed equation~(30), direct differentiation of (31) gives a factor of two on both terms in the row and a plus sign between the \(B_1\delta\eta_q^1\) and \(B_2\delta\eta_q^2\) contributions. The Hurwitz sign for \(\lambda>0\), \(B_h\ne0\) is the same. At the interval witness \(B_2=0\), and the interval code uses \(\lambda=5\), corresponding to \(\lambda_{\rm BMR}=5/2\). The executable journal check evaluates (31) with Hamilton products independently of the reduced matrix formulas and includes a yaw-row check with \(B_2\ne0\).
+
+\section{Interval proof and least period of the oblique-field orbit}
+\subsection*{Polynomial extension and local flow covers}
+The tuning is \(K=\diag(1/20,10)\), \(D=\diag(2,1/20)\), \(d=3/20\),
+\(B=(3/5,0,-4/5)^\top\), and \(\lambda=5\). Let the scalar-first lift of \(Q\) be \(q=(q_0,q_x,q_y,q_z)\), and write \(E=(X,Y,Z)\). Define
+\[
+\begin{aligned}
+n_x&=2(q_x q_z+q_0 q_y),&
+n_y&=2(q_y q_z-q_0 q_x),&
+n_z&=1-2(q_x^2+q_y^2),\\
+\beta_y&=2B_1(q_xq_y+q_0q_z)+B_3 n_y,&
+\Omega&=(-10Y,\ X/20,\ -5B_1\beta_y)^\top .
+\end{aligned}
+\]
+The polynomial field \(f\) integrates \(\dot q=(0,\Omega)*q/2\) and \(\dot E=\Omega\times E+\evert-n-NE\), using these polynomial definitions even off the unit sphere. On \(\|q\|=1\) this is the exact observer. The identity \(q^\top\dot q=0\) holds throughout the extension.
+
+The frozen binary64 centers \cite{frozen} supply a seven-coordinate center \(U_i^0\) for each of the 256 consecutive segments and an eighth parameter \(a_T^0\). Use the augmented field \((a_T f(U),0)\) on the uniform shooting step \(h=1/32\). Its concatenation for the 256 steps gives physical time \(T=8a_T\). The exact shooting cube has coordinate radius equal to the binary64 number nearest to \(10^{-10}\). The C++ integrator augments the polynomial field with the derivative of the flow with respect to \(U,a_T\), initialized to the identity. First-order dual numbers apply the product rule for this variational equation.
+
+For the combined state and variational field \(\mathcal F\), the code checks the strict Picard inclusion
+\[
+\mathcal X_0+[0,h]\mathcal F(\mathcal U)\ \subset\ \operatorname{int}\mathcal U .
+\]
+Local existence and the first-exit argument then enclose all trajectories with initial data in \(\mathcal X_0\) through time \(h\). Series substitution and equating coefficients give Taylor coefficients through order 19 on the start enclosure, and the order-20 coefficient evaluated on \(\mathcal U\) bounds the remainder. The flow at each center and the variational solution over each cube follow by this construction. For the validated-flow and return-map method in related settings, see \cite{zgliczynski2002}.
+
+\subsection*{Existence by multiple shooting}
+Let \(\mathcal H\) consist of the seven continuity equations between consecutive segments, six final-to-initial equations omitting \(q_x\), the initial norm equation \(\|q\|^2-1=0\), and the initial section equation \(q_y=0\). The dimension is \(7(256)+1=1793\). A midpoint inverse proposes a binary64 matrix \(R_0\). The check verifies on the entire cube
+\[
+\|I-R_0D\mathcal H\|_\infty\le q_0^{\rm c}<1,\qquad
+\|R_0\mathcal H(U^0,a_T^0)\|_\infty\le \eta,\qquad
+\eta+q_0^{\rm c}r<r .
+\]
+Here \(r\) denotes the cube radius in this section. These inequalities make \(x\mapsto x-R_0\mathcal H(x)\) a strict contraction from the real closed cube to itself. Also \(R_0\) is nonsingular since \(R_0D\mathcal H\) has distance less than one from the identity. The unique fixed point thus solves the augmented shooting equations. Norm preservation and verified positive initial and terminal \(q_x\) recover the omitted \(q_x\) equation. Positive \(T\) and \(\dot q_y\) at the section give a genuine nonconstant return.
+
+The validated initial state is within the described cube of
+\[
+\begin{split}
+q^0 &\simeq (0.0237364095904,\ 0.8946623826412,\ 0,\ -0.4461118738014),\\
+E^0 &\simeq (0.3846038843042,\ -0.6150222895250,\ 0.0903351359754).
+\end{split}
+\]
+The full-precision center is in \texttt{shooting\_centers.npz}.
+
+\subsection*{Transverse attraction}
+On the section \(\|q\|=1,\ q_y=0,\ q_x>0\), use \(s=(q_0,q_z,X,Y,Z)\). Let \(L_s\) be the derivative of its lift to the polynomial coordinates, \(C_s\) the selection of those five coordinates, and \(M=D_U\phi_T(U_*)\) the derivative of the polynomial flow at the fixed time \(T\) and the validated state. In \(L_s\), the \(q_x\) row differentiates the square root \((1-q_0^2-q_z^2)^{1/2}\). The implicit function theorem for the return time gives
+\[
+D\mathcal P=C_s\left(M L_s-f(U_*)\frac{e_{q_y}^\top M L_s}{e_{q_y}^\top f(U_*)}\right),
+\]
+where \(e_{q_y}\) selects the quaternion coordinate. The product of enclosed segment derivatives at fixed \(a_T\) bounds \(M\). For symmetric \(S\) proposed from the midpoint of the enclosed return derivative, and a proposed scaling \(W_0\), the verification gives
+\[
+\|W_0 S W_0^\top-I\|_\infty<1,\qquad
+\|S-(D\mathcal P)^\top S D\mathcal P-I\|_\infty<1 .
+\]
+The first inequality implies \(W_0 S W_0^\top\succ0\), hence \(S\succ0\). The second implies \((D\mathcal P)^\top S D\mathcal P\prec S\). The fixed point of the section is exponentially attracting, with an open basin in the physical state space. The native computations of approximate eigenvalues serve as diagnostics.
+
+\subsection*{Exclusion of a shorter physical period}
+For each segment, use the entire Picard enclosure of the state, including its endpoints. A repeat on \(\SO\times\R^3\) lifts to either \((q_*,E_*)\) or \((-q_*,E_*)\). Enclose both targets using the initial shooting cube and the exact initial condition \(q_y=0\). The companion check uses interval differences to prove disjointness from the opposite lift on all 256 segments. It excludes the initial lift on segments 1 through 254, with indices counted from zero. On segments 0 and 255 it proves \(\mathrm d q_y/\mathrm d t_{\rm shoot}>0\) throughout. From \(q_y(0)=q_y(T)=0\), the only possible matches on those endpoint segments occur at the two endpoints of the full concatenation. This establishes the least physical period despite the two-to-one covering from unit quaternions.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Rerun quantity & Conservative bound\\
+\midrule
+Preconditioned derivative defect & \(<3.564\times10^{-5}\)\\
+Preconditioned residual plus contraction term & \(<3.864\times10^{-11}\)\\
+Lower endpoint of final \(q_x\) & \(>0.89466\)\\
+Initial physical section speed \(\dot q_y\) & \(>1.3435\)\\
+Return-map dissipation defect & \(<0.011670\)\\
+Interior same-lift coordinate separation & \(>0.06542\)\\
+All-segment opposite-lift coordinate separation & \(>0.87306\)\\
+Endpoint-segment \(q_y\) speed in shooting time & \(>0.97542\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The period enclosure with decimal endpoints rounded outward is \([7.5339660062410,7.5339660078411]\,\mathrm{s}\).
+The interval routines assume IEEE~754 binary64 round-to-nearest arithmetic with gradual underflow and compile with fast-math and contraction disabled. Endpoint operations round outwards. Binary64 words cross the Python/C++ interface as integers. The inverse, Lyapunov solve, and Cholesky factor only propose matrices whose acceptance inequalities use interval arithmetic.
+
+\section{The zero-heading-gain reduction}
+\subsection*{Equilibrium geometry and the sharp diagonal threshold}
+In the interpolated velocity equation retain fractions \(\tau,\sigma\in[0,1]\) and use \(T_\sigma=(1-\sigma)K^{-1/2}JK^{1/2}+\sigma J\) for the yaw transport. When \(c=0\),
+\[
+\dot p=zKe,\quad \dot z=-p^\top Ke,\qquad
+\dot e=(\tau ZK-D)e-p,\quad
+\dot Z=1-z-dZ-\tau e^\top Ke.
+\]
+At a nonpolar equilibrium, \(e\ne0\), \(z=0\), and \(p\perp Ke\), so \(Ke=\omega_sJp\). The full flow then rotates about \(n=(p,0)\) at rate \(-\omega_s\) with least physical period \(2\pi/|\omega_s|\). For compatible matrix gains let \(L=DK^{-1}\), and put \(Ke=\rho a_\theta\) for \(\rho>0\), \(\|a_\theta\|=1\). The horizontal equilibrium equation is \(p=(\tau ZI-L)\rho a_\theta\). For \(\tau>0\), projection on \(a_\theta,Ja_\theta\) gives \(\tau Z=a_\theta^\top L a_\theta=r_\theta\) and \(\rho=1/|m_\theta|\), where \(m_\theta=(Ja_\theta)^\top L a_\theta\). The vertical equilibrium equation then gives
+\[
+(1-dr_\theta/\tau)m_\theta^2-\tau\,a_\theta^\top K^{-1}a_\theta=0 .
+\]
+The positive last term forces \(m_\theta\ne0\). Conversely this construction solves all equilibrium conditions. At \(\tau=0\), \(p=-LKe\) contradicts \(p^\top Ke=0\) because \(\sym L\succ0\).
+
+For positive diagonal gains put \(r_i=h_i/k_i\). With \(r_1>r_2\), \(W=\tau Z\), \(u=r_1-W\), \(v=W-r_2\) and \(\Delta=u+v\), the two horizontal equations reduce to \(p_1=\omega_s u p_2\) and \(p_2=\omega_s v p_1\). Both components are nonzero. Their product gives \(\omega_s^2uv=1\), and \(u+v>0\) yields \(u,v>0\). Thus
+\[
+p_1=\pm\sqrt{u/\Delta},\qquad p_2=\omega_s v p_1,\qquad
+e^\top Ke=\Xi(W)=\frac{1}{\Delta}\left(\frac1{k_1u}+\frac1{k_2v}\right).
+\]
+The two signs of \(\omega_s\) and the two signs of \(p_1\) give four axes for each level. Equal ratios would force \(p=0\) since \(p\perp Ke\). The remaining condition is \(F_\tau(W;d)=1-dW/\tau-\tau\Xi(W)=0\). It is strictly concave since \(\Xi''=2(k_1^{-1}u^{-3}+k_2^{-1}v^{-3})/\Delta>0\). The minimum of \(\Xi\) follows by Cauchy--Schwarz, with \(u:v=k_1^{-1/2}:k_2^{-1/2}\). For a positive maximum of \(F_\tau(\cdot;0)\), define \(d_0=\tau\max_W(1-\tau\Xi(W))/W>0\). Since \(W>r_2>0\), the maximum of \(F_\tau\) is strictly decreasing in \(d\) and vanishes at \(d_0\). Divergence to \(-\infty\) at both ends gives the claimed root counts.
+
+\subsection*{Normal polynomial}
+Use the local coordinates \((\varphi,z,e,W)\) with \(\varphi=\arg(p)\). At the equator,
+\(\dot\varphi=z(Jp)^\top Ke/(1-z^2)+c\). For \(c=0\) the normal linearization is
+\[
+A_\tau=
+\begin{pmatrix}
+0&\omega_s&0&0\\
+-\omega_s&0&-p^\top K&0\\
+-Jp&0&\diag(-k_1u,k_2v)&\omega_s Jp\\
+0&-\tau&-2\tau^2\omega_s(Jp)^\top&-d
+\end{pmatrix}.
+\]
+The autonomous reduced equilibrium lies on a circle fiber over \((n,E)\). The transverse return derivative is \(\exp(T A_\tau)\), since changing the return time at the base point multiplies the zero reduced field.
+For the characteristic determinant, the first row gives \(\delta z=s\,\delta\varphi/\omega_s\). Put \(M_h=\diag(-k_1u,k_2v)\). The horizontal equation gives
+\(\delta e=(sI-M_h)^{-1}Jp(\omega_s\delta W-\delta\varphi)\).
+Substituting in the second and last equations and using \(\omega_s p_1p_2=1/\Delta\) yields
+\begin{equation}
+\begin{split}
+P_\tau(s)={}&(s^2+\omega_s^2)\bigg[(s+d)(s+k_1u)(s-k_2v)\\
+&\qquad\qquad\qquad+2\tau^2\omega_s^2
+\left(s+\frac{k_1u^2-k_2v^2}{\Delta}\right)\bigg]\\
+&-\big((1+\tau)s+d\big)
+\left(k_1k_2+\frac{k_2-k_1}{\Delta}s\right).
+\end{split}
+\label{eq:normal-poly}
+\end{equation}
+The polynomial identity extends to the points where \(sI-M_h\) is singular. In particular \(P_\tau(0)=2\tau k_1k_2 F_{\tau,W}\). A negative constant term gives a positive real eigenvalue. The first four equilibrium equations can be solved smoothly for \((\varphi,z,e)\) at fixed \(W\) near any rigid rotation. Indeed, at \(s=0\), eliminating the horizontal velocities uses \(p^\top K M_h^{-1}Jp=\omega_s\). The leading four-by-four block \(T_A\) has determinant \(-2k_1k_2\), using \(\omega_s^2uv=1\). The remaining equation of the reduced field is then \(\tau F_\tau\).
+
+\subsection*{Stable folds for every positive retained fraction}
+An isotropic stiffness can be normalized to \(K=I\) by scaling time and normalized velocity error. With \(K=I\), parameterize the folded gains using \(t=|p_2/p_1|\), \(X=\omega_s^2\), \(y=\tau X\), \(u=1/(\sqrt X t)\), \(v=t/\sqrt X\), and \(S=u-v\). The two scalar fold equations give \(d=\tau^2 S X^2\) and \(W=\tau(1-\tau X)/d\). In the positive-gain region one needs \(0<t<1\) and \(0<y<1/(2-t^2)\), the latter equivalent to \(W>v\). With \(R_\tau=\tau^2\), \(L_\tau=R_\tau X^2\) and \(Y_\tau=L_\tau S^2\), the monic complementary quartic has coefficients
+\[
+\begin{aligned}
+a_1&=S(1+L_\tau), &a_2&=Y_\tau+(1+2R_\tau)X-X^{-1},\\
+a_3&=SX(1+L_\tau+R_\tau),&a_4&=Y_\tau X+2L_\tau-2-\tau .
+\end{aligned}
+\]
+The second and third Hurwitz determinants are
+\[
+\begin{aligned}
+\mathcal H_2/S &= (1+L_\tau)Y_\tau+(2L_\tau^2-1)/X,\\
+\mathcal H_3/S^2&=XR_\tau(1+L_\tau)Y_\tau+(2R_\tau+\tau)L_\tau^2
+                    +(1+2\tau)L_\tau + 1+\tau-R_\tau .
+\end{aligned}
+\]
+The third determinant is positive for \(0<\tau\le1\). If \(a_4>0\), then
+\(\mathcal H_2/S>(1+\tau+\tau L_\tau)/X\), by substituting \(Y_\tau>(2+\tau-2L_\tau)/X\). Since the first determinant is positive and the fourth is \(a_4\mathcal H_3\), the strict Hurwitz condition in the positive-gain region is \(a_4>0\). Equivalently,
+\[
+\sqrt{\frac{2+\tau}{t^{-2}+t^2}}<y<\frac1{2-t^2}.
+\]
+The choice \(t=1/6,\ y=4/9\) satisfies this for every \(0<\tau\le1\). It gives \(u=9\sqrt{\tau}\), \(v=\sqrt{\tau}/4\), \(W=9\sqrt{\tau}/28\), and \((h_1,h_2,d)=\sqrt{\tau}(261/28,1/14,140/81)\). At \(\tau=1\) the complementary quartic is
+\[
+s^4+\frac{3395}{324}s^3+\frac{4603}{324}s^2+\frac{6230}{729}s+\frac{3001}{729}.
+\]
+Its leading Hurwitz determinants are positive by exact rational arithmetic. The closed-form inequalities establish the whole retained-fraction interval.
+
+\section{Local magnetic fold and sensitivity}
+At any diagonal fold with a Hurwitz complementary quartic, write the last row of \(A_\tau\) as \((r_A,a_{55})\). Its left null vector with last component 1 is \(\ell^\top=(-r_A T_A^{-1},1)\). Write the solution of the first four equilibrium equations as \(x_*(W)\). Then \(w_*=x_*'(W_*)\) spans the right null direction since \(F_{\tau,W}(W_*;d_0)=0\). For the reduced vector field \(f_0\), differentiation gives
+\[
+\ell^\top(f_0)_d=-W_*,\qquad
+\ell^\top(f_0)_{xx}[w_*,w_*]=\tau F_{\tau,WW}<0 .
+\]
+For the full periodic orbit, take a phase section at the spin. The return-time map and the displacement on the section are analytic in the state and in \(d,\lambda\) near the base solution. The nonzero phase speed ensures transversality. The return map has one simple multiplier \(+1\) and four multipliers strictly inside the unit circle. Its displacement derivatives, projected by \(\ell^\top\), in \(d\) and twice in \(w_*\) are the two coefficients just computed, each multiplied by the base period. In the first and second variational equations this follows from \(\ell^\top A_\tau=0\) and \(A_\tau w_*=0\). Differentiating the return time contributes zero when projected in these calculations, because the base reduced trajectory is stationary and the first variation in \(w_*\) is constant.
+
+Solve the four complementary fixed-point equations by the implicit function theorem. The remaining scalar displacement \(g(\xi,d,\lambda)\) satisfies \(g=g_\xi=0\), \(g_d\ne0\), and \(g_{\xi\xi}\ne0\) at the base fold. The Jacobian of \((g,g_\xi)\) with respect to \((d,\xi)\) is invertible. Thus the fold continues analytically in \(\lambda\). Since \(g_d\) and \(g_{\xi\xi}\) have the same sign, the local pair is on the lower-\(d\) side. The stable four-dimensional splitting persists, and the two cycles near the fold lie on opposite sides of the stability transition at the real multiplier \(+1\) \cite{kuznetsov2008}. At \(\lambda=0\), the sign of the constant in \eqref{eq:normal-poly} distinguishes the attracting lower level from the singly unstable upper level. At a fixed \(d\) sufficiently close to and below \(d_0\), hyperbolic continuation also gives an attracting orbit for small positive \(\lambda\) for every fixed nonvertical unit \(B\). One can choose a uniform small interval for this fixed \(d\) by compactness of the unit sphere and smooth dependence on \(B\).
+
+For the derivative of the fold of the original observer take \(\tau=\sigma=1\), so \(W=Z\). At the base point the derivative of the reduced field in \(c\) is \(b_c=(1,0,(Je)^\top,0)^\top\). Since \(Q(t)\) rotates about \(n=(p_*,0)\) over one full turn,
+\(\overline{QB}=(n^\top QB)n=B_z n\).
+Differentiate the periodic solution along the fold with respect to \(\lambda\) at zero. The variation satisfies a periodic reduced endpoint condition. Its left projection integrated over the base period eliminates the linearization term and gives
+\begin{equation}
+0=-Z_*\partial_\lambda d_*-\ell^\top b_c\,B_z(JB_h)^\top p_* .
+\label{eq:fold-slope}
+\end{equation}
+For \(p_*=(6,1)^\top/\sqrt{37}\), \(\omega_s=2/3\), use velocity variations \(\delta e_1/p_1,\delta e_2/p_2\) in the chart. The first four coordinates of \(b_c\) are then \((1,0,-\omega_s,-\omega_s)^\top\). Solving the leading four equations gives \(T_A^{-1}(b_c)_{1:4}=(0,1/\omega_s,\omega_s/u,-\omega_s/v)^\top\). The resulting left projection is \(49/54\), so \(\ell^\top b_c/Z_*=686/243\) at \(Z_*=9/28\). For \(B=(3/5,0,-4/5)^\top\), \eqref{eq:fold-slope} gives \(2744/(2025\sqrt{37})\).
+At \(\lambda=0\) horizontal sign reflections conjugate the reduced orbits. For a reflection matrix \(P=\diag(\pm1,\pm1)\), \(p_*\) becomes \(P p_*\), and \(\ell^\top b_c\) is multiplied by \(\det P\) because \(JP=(\det P)PJ\). Thus nonzero inclination and a generic horizontal field direction split the four slopes.
+
+For the numerical cross-check, set \(a=(\cos\varphi,\sin\varphi,0)\), \(b=\evert\times a\), and \(f_\perp=n\times b\). Parameterize \(QB=B_z n+\|B_h\|(\cos\psi\,b+\sin\psi\,f_\perp)\). The transport of the moving basis gives \(\dot\psi=\Omega^\top n-z\dot\varphi=-(Jp)^\top Ke/(1-z^2)\). A return through one spin is obtained by integrating the reduced field with respect to the increasing phase \(-\psi\). Shooting for nearby folds and applying centered differences gives the analytical slope to within \(4.4\times10^{-10}\) after Richardson extrapolation in the recorded run. This phase computation serves as a numerical cross-check of the derivative.
+
+\section{Exact finite-gain orbit with a horizontal field}
+Take \(p_*=(6,1)^\top/\sqrt{37}\), \(K=I\), \(\omega_s=2/3\), \(Z=3/8\), \(u=9\), \(v=1/4\), \(D=\diag(75/8,1/8)\), and \(d=40/27\). Set \(JB_h=p_*\) and \(B_z=0\). Equatorial stationarity follows from the scalar condition in Supplement~C. Since \(n^\top QB=B_z=0\), the yaw rate vanishes all along this fiber. Thus the original observer has the exact rotation about \(n\) with least physical period \(3\pi\).
+
+In the perturbation coordinates \(x=(\delta\varphi,\delta z,\delta e_1/p_1,\delta e_2/p_2,\delta Z)\) the zero-gain normal matrix is
+\[
+A=
+\begin{pmatrix}
+0&2/3&0&0&0\\
+-2/3&0&-36/37&-1/37&0\\
+1/6&0&-9&0&-1/9\\
+-6&0&0&1/4&4\\
+0&-1&8/37&-8/37&-40/27
+\end{pmatrix}.
+\]
+Differentiate \(n^\top QB=0\) at the orbit. The magnetic rate variation is
+\(\delta c=\lambda(QB)_*^\top\delta n\). In these coordinates \(\delta n\) has components \((\delta\varphi,\delta z)\) in the orthonormal plane \(((Jp_*,0),\evert)\). Thus \(\delta\dot x=(A+\lambda b_c u(t)^\top C)\delta x\), where \(C\) selects the first two coordinates, \(u(t)\) is a unit vector, and \(b_c=(1,0,-2/3,-2/3,0)^\top\). The phase perturbation does not enter the normal equation because \(c\) vanishes on the entire orbit.
+
+The proposed symmetric rational matrix is
+\[
+S=\frac1{100000}
+\begin{pmatrix}
+877518&-248539&35912&59052&169272\\
+-248539&1056691&-115971&-58518&-112147\\
+35912&-115971&12893&7008&14107\\
+59052&-58518&7008&6880&17794\\
+169272&-112147&14107&17794&49977
+\end{pmatrix}.
+\]
+Sylvester's criterion with exact rational determinants verifies
+\[
+S\succ I/2500,\qquad
+-A^\top S-SA-C^\top C-\tfrac1{25} S b_c b_c^\top S\succ I/1500 .
+\]
+For \(0<\lambda\le1/5\), use
+\(
+2\lambda(x^\top S b_c)(u^\top Cx)
+\le \lambda^2|x^\top S b_c|^2+\|Cx\|^2
+\)
+to obtain \(\mathrm d(x^\top Sx)/\mathrm dt\le-\|x\|^2/1500\). Hence the five transverse return multipliers are strictly inside the unit circle. This calculation covers the explicit aligned horizontal field and gain interval. Continuity and hyperbolic persistence give attracting cycles at nearby gains and magnetic directions.
+
+\input{low-damping.tex}
+
+\section{Strict storage and convergence under common transport}
+\subsection*{Rate-independent estimate and the pole limits}
+With \(H=K^{1/2}\), \(w=He\), and \(A=HDH^{-1}\), the two corrected transports yield
+\[
+\dot p=zHw+cJp,\quad \dot z=-p^\top Hw,\qquad
+\dot w=-Hp-Aw+cJw,\quad \dot Z=1-z-dZ.
+\]
+Use \(m=\lambda_{\min}(H)>0\), \(M=\lambda_{\max}(H)\), \(a=\lambda_{\min}(\sym A)>0\), and \(L=\|A\|_2\). Positivity of \(\sym A=H^{-1}\sym(KD)H^{-1}\) follows from gain compatibility. Choose
+\[
+0<\epsilon\le\min\left\{\tfrac12,\ \frac{a}{2(M+L^2/(2m))}\right\},
+\qquad
+\kappa=\tfrac12\min\{a,\epsilon m\}.
+\]
+For \(V=1-z+\tfrac12\|w\|^2+\epsilon p^\top w\), use
+\(\|p\|^2=(1-z)(1+z)\) to bound the cross term by \(\epsilon(1-z+\|w\|^2/2)\) in absolute value. Differentiation gives
+\[
+\begin{split}
+\dot V&=-w^\top A w+
+\epsilon\left(z\,w^\top H w-p^\top Hp-p^\top A w\right)\\
+&\le -\kappa(\|p\|^2+\|w\|^2).
+\end{split}
+\]
+The yaw terms cancel exactly. The inequality uses
+\(L\|p\|\|w\|\le m\|p\|^2/2+L^2\|w\|^2/(2m)\).
+Boundedness of \(w,Z\) follows from this inequality and the stable \(Z\) filter. The attitude lies on the compact group. With locally integrable prescribed \(c\), these bounds give forward existence. They also apply to the smooth nominal law.
+
+Set \(u=\|p\|^2+\|w\|^2\). Its derivative contains no \(c\) and satisfies
+\(|\dot u|\le2(M+L)u\). The dissipation makes \(u\) integrable, and the derivative bound yields \(u\to0\). Indeed, for an interval of length one the lower bound on future \(u\) is a fixed multiple of its initial value. Since \(z^2=1-\|p\|^2\) and \(z\) is continuous, the sign stabilizes and \(z\to s\in\{1,-1\}\). Then \(Z\to(1-s)/d\).
+
+For a sublevel \(V\le r<2\), put \(q=1-z\) and complete the square:
+\[
+V=\tfrac12\|w+\epsilon p\|^2+f(q),\qquad
+f(q)=(1-\epsilon^2)q+\tfrac12\epsilon^2 q^2 .
+\]
+On \([0,2]\), \(f\) is strictly increasing with \(f(2)=2\). Therefore \(q\le q_r=f^{-1}(r)<2\), and \(\|p\|^2=q(2-q)\) gives
+\(V\le C_r u\) with \(C_r=(1+\epsilon)/(2-q_r)\). Thus
+\[
+V(t)\le e^{-\kappa t/C_r}V(0).
+\]
+The state converges to the upright pole on this invariant sublevel, at a rate independent of the yaw rate. For any solution tending to the inverted pole, \(V(t)\downarrow2\) and \(0\le V-2\le(1+\epsilon)u/2\). Hence \(V-2\) decays exponentially. The bound
+\(\int_t^\infty u(s)\,\mathrm ds\le(V(t)-2)/\kappa\), together with the same derivative estimate for \(u\), gives exponential decay of \(u\) on that trajectory as well.
+
+\subsection*{Nominal yaw and null exceptional sets}
+Let \(S_+=I\) and let \(S_-\) be the half-turn about the horizontal axis \(B_h\). Then \(S_s\evert=s\evert\) and \(S_s(B_h,0)=(B_h,0)\) for both signs. Use \(Y(\psi)=\exp(\psi[\evert]_\times)\). On the pole circle write \(Q=Y(\psi)S_s\), and the ideal yaw field is
+\[
+c_s(\psi)=-\lambda\|B_h\|^2\sin\psi .
+\]
+Near the limiting pole choose a smooth section mapping \(s\evert\) to \(n\) and equal to the identity at \(n=s\evert\). Its derivative is bounded there, and \(\|\dot n\|\) is bounded by a constant times \(\|p\|+\|w\|\) under the healthy yaw law. Thus the scalar phase equation differs from \(c_s(\psi)\) by \(O(\|p\|+\|w\|)\), a term tending to zero. For large times small neighborhoods of \(0\) have inward-pointing endpoints, and those of \(\pi\) have outward-pointing endpoints. The scalar field has the fixed sign of \(-\sin\psi\) between them. Trapping in successively smaller neighborhoods shows that every phase tends to \(0\) or \(\pi\).
+
+There are four isolated limiting equilibria. At each, the linear tilt block in \((p,w)\) is
+\(\left[\begin{smallmatrix}0&sH\\-H&-A\end{smallmatrix}\right]\).
+For \(s=1\), the quadratic part of \(V\) is positive definite and its derivative is strictly negative, so this block is Hurwitz. At \(s=-1\), the form
+\[
+U_-=-\tfrac12\|p\|^2+\tfrac12\|w\|^2+\epsilon p^\top w
+\]
+has inertia \((2,2)\) and strictly negative derivative under the linear dynamics. A complex eigenvector excludes eigenvalues on the imaginary axis, by the negative definite symmetric Lyapunov derivative. On the stable and unstable subspaces, integration forward and backward of that derivative makes \(U_-\) positive definite and negative definite, respectively. Their dimensions are therefore two each. The vertical eigenvalue is \(-d\), and the phase eigenvalue is \(-\lambda\|B_h\|^2\cos\psi\), since the phase block is triangular with the tilt block. Thus the correct equilibrium is locally exponentially stable and the three other equilibria are hyperbolic saddles. Their stable sets have measure zero by the stable manifold theorem. This proves nominal almost-global convergence in the physical state space.
+
+\subsection*{A fixed-gain region with residual transport}
+For the two-parameter interpolation let \(F=\sym(HJH^{-1}-J)\). Given a finite \(\bar c\ge\sup|c|\) for the ideal field, a sufficient strict condition is
+\begin{equation}
+\sym A-\frac{2\tau}{d}K\ \pm\ \sigma\bar c F\succ0
+\quad\text{for both signs}.
+\label{eq:fixedgains}
+\end{equation}
+In fact \(\dot Z\le2-dZ\), so \(\limsup Z\le2/d\). The derivative of \(1-z+\|w\|^2/2\) is \(-w^\top A_{\rm eff}(t)w\), with
+\[
+A_{\rm eff}(t)=A-\tau Z(t)K-\sigma c(t)(HJH^{-1}-J).
+\]
+On finite time intervals the upper bound on \(Z\) gives a growth bound for the storage and rules out finite escape of \(w,Z\). By \eqref{eq:fixedgains}, \(A_{\rm eff}\) is uniformly strictly dissipative after a transient. The untilted storage thereafter bounds \(w\), and the stable vertical filter bounds \(Z\) below as well. The strict storage argument applies with the bounded, time-varying \(A_{\rm eff}\) along each trajectory. The pole limits and nominal phase argument carry through. At an equilibrium \(c=0\), the only effect on the linear tilt block is the replacement of \(A\) by \(A-\tau(1-s)K/d\), whose symmetric part is positive by \eqref{eq:fixedgains}. This proves nominal almost-global convergence in this fixed-gain region. With \(K=kI\) and diagonal \(D\), it is enough that \(dh_i>2\tau k\) on each axis.
+
+\section{Nominal attracting rotation with yaw mismatch}
+Let \(\tau=0\) and \(0<\sigma\le1\). With \(K=\diag(1,36)\), \(D=\sigma\diag(5/9,30)\), and \(d=1\), the residual yaw operator is
+\[
+T_\sigma=\begin{pmatrix}
+0&-(6-5\sigma)\\(1+5\sigma)/6&0
+\end{pmatrix}.
+\]
+For the limiting law \(c=\ell^\top p\), \(\ell=(-3/5,-24/5)^\top\), the state
+\[
+p=(2/3,1/3)^\top,\quad z=2/3,\quad
+e=(-1,1/18)^\top,\quad Z=1/3
+\]
+satisfies the reduced equilibrium equations. In particular \(Ke=3Jp\), \(c=-2\), and the angular velocity is \(-3n\). In the chart \(z=(1-\|p\|^2)^{1/2}\), the Jacobian in \((p,e)\) is
+\[
+A_\sigma=\begin{pmatrix}
+cJ-(Ke)p^\top/z+(Jp)\ell^\top & zK\\
+-I+(T_\sigma e)\ell^\top & -D+cT_\sigma
+\end{pmatrix}.
+\]
+The vertical mode \(-1\) is triangular. The monic quartic of \(A_\sigma\) has coefficients
+\[
+\begin{aligned}
+a_1&=3+275\sigma/9, & a_2&=(201+112\sigma)/9,\\
+a_3&=46/3+5206\sigma/9-100\sigma^2, & a_4&=(20/3)\sigma(43-20\sigma).
+\end{aligned}
+\]
+The middle two Hurwitz determinants are
+\[
+\begin{split}
+\mathcal H_2&=155/3+(3815/27)\sigma+(38900/81)\sigma^2,\\
+\mathcal H_3&=7130/9+(2387300/81)\sigma+(7915390/243)\sigma^2\\
+&\qquad +(14920400/729)\sigma^3+(18580000/243)\sigma^4 .
+\end{split}
+\]
+Only the lower two rows of \(A_\sigma\) depend on \(\sigma\), each affinely. Thus the quartic coefficients have degree at most two. The degrees of \(\mathcal H_2,\mathcal H_3\) are at most four, using the linear formula for \(a_1\) for \(\mathcal H_3=a_3\mathcal H_2-a_1^2a_4\) and the linear formula for \(a_2\) for \(\mathcal H_2\). The exact verifier establishes these identities by evaluating them at five distinct rational values, with the coefficient identities checked first. All four leading determinants \(a_1,\mathcal H_2,\mathcal H_3,a_4\mathcal H_3\) are positive for \(0<\sigma\le1\). Exponentiation of the reduced eigenvalues over \(2\pi/3\) gives a hyperbolic attracting full-state orbit.
+
+For a genuinely measured constant field, choose
+\[
+b=J\ell/\|\ell\|=(8,-1)^\top/\sqrt{65},\quad
+B_\varepsilon=(\varepsilon b,\sqrt{1-\varepsilon^2}),\quad
+\lambda_\varepsilon=\|\ell\|/\varepsilon,\quad 0<\varepsilon<1 .
+\]
+Its ideal BMR law is
+\[
+c_\varepsilon(Q)=
+\ell^\top\left(\sqrt{1-\varepsilon^2}\,p+\varepsilon(Q(b,0))_h\right).
+\]
+This expression has an analytic extension across \(\varepsilon=0\), including its derivatives in the state. It limits to the yaw law just used. For each fixed \(\sigma>0\) the attracting orbit persists under this smooth perturbation for sufficiently small positive \(\varepsilon\). At such \(\varepsilon\), \(B_{\varepsilon,h}\ne0\), and the yaw eigenvalue at the correct state is \(-\|\ell\|\varepsilon<0\). The limit orbit's period \(2\pi/3\) is used for its stability proof. The continued orbits have periods tending to it as \(\varepsilon\to0^+\).
+
+For any scale \(s>0\), \(Q_s(t)=Q(st)\) and \(E_s(t)=E(st)/s\) satisfy the same equations with \(K_s=s^2K\), \((D_s,d_s,\lambda_s)=s(D,d,\lambda)\). The ratios \(\tau,\sigma\), the yaw operator \(T_\sigma\), and the field direction are preserved. Given any desired positive \(\lambda_s\), scale one of the positive-gain counterexamples using \(s=\lambda_s/\lambda\). This applies to both obstruction families.
+
+\section{Stability under a held heading-rate injection}
+\subsection*{Exact upright criterion}
+For a forced constant \(c\) and \(D=hI\), the upright tilt linearization in \((p,e)\) is
+\(
+\left[\begin{smallmatrix} cJ&K\\-I&-hI+cT_\sigma\end{smallmatrix}\right].
+\)
+Horizontal transport is of second order here since \(Z=0\) at the upright state. Write \(T_\sigma=\left[\begin{smallmatrix}0&-a\\b&0\end{smallmatrix}\right]\), with \(a=(1-\sigma)\sqrt{k_2/k_1}+\sigma\), \(b=(1-\sigma)\sqrt{k_1/k_2}+\sigma\). Eliminating \(p\) gives the determinant of \((sI-cJ)((s+h)I-cT_\sigma)+K\), explicitly
+\[
+(s^2+hs+k_1-bx)(s^2+hs+k_2-ax)+x((1+a)s+h)((1+b)s+h),
+\qquad x=c^2 .
+\]
+With \(S_k=k_1+k_2\), the monic coefficients are
+\[
+a_1=2h,\quad a_2=h^2+S_k+(1+ab)x,\quad
+a_3=h(S_k+2x),\quad
+a_4=k_1k_2+x(h^2-ak_1-bk_2)+abx^2.
+\]
+The second Hurwitz determinant is \(h(2h^2+S_k+2abx)>0\). The third, divided by \(h^2\), is
+\[
+2h^2S_k+(k_1-k_2)^2+x\big[2S_k(1+ab)+4(ak_1+bk_2)\big]>0.
+\]
+Thus \(a_4>0\) is necessary and sufficient for strict Hurwitz stability. A negative constant gives a positive real root. At \(a_4=0\) the zero eigenvalue is simple since \(a_3>0\). Minimizing the quadratic in \(x\ge0\) gives stability at every rate exactly when \(h^2>(\sqrt{ak_1}-\sqrt{bk_2})^2\). For \(k_1=1,k_2=9,h=1,c=2\), \(a_4=(5-8\sigma)(3+8\sigma)/3\). The tangent yaw phase is excluded from this tilt test, and the vertical eigenvalue is \(-d\).
+
+\subsection*{The forced wrong tilt with horizontal cancellation alone}
+Take \(\tau=0,\sigma=1\), \(c\ne0\), \(D=hI\), and \(W_c=cJ-hI\). The steady horizontal equations give \(p_*=W_c e_*\) and
+\((z_*K-c^2I-chJ)e_*=0\).
+If \(F(1)<0\) for \(F(z)=(zk_1-c^2)(zk_2-c^2)+c^2 h^2\), then \(F(0)>0\) supplies its smaller root \(z_*\in(0,1)\). The kernel is one-dimensional. The scale of \(e_*\) can be chosen so that \(\|W_c e_*\|^2=1-z_*^2\), and \(p_*^\top Ke_*=0\) follows from \(z_*Ke_*=-cJp_*\). Thus this is a tilted equilibrium with \(Z_*=(1-z_*)/d\) and a full attitude rotation of period \(2\pi z_*/|c|\).
+
+In the chart \(z=(1-\|p\|^2)^{1/2}\) the tilt Jacobian is
+\[
+\begin{pmatrix}
+cJ-(Ke_*)p_*^\top/z_* & z_*K\\
+-I&W_c
+\end{pmatrix}.
+\]
+Set \(M=z_*K\), \(S_m=\operatorname{tr}M\), \(r_p=p_*^\top M p_*/\|p_*\|^2\), and \(t=(1-z_*^2)/z_*^2\). The identity \(M W_c^{-1}p_*=-cJp_*\), tested against \(p_*,Jp_*\), gives \(r_p=c^2(S_m-h^2-c^2)/(h^2+c^2)\). Since \(z_*F'(z_*)=c^2(S_m-2(h^2+c^2))<0\), \(0<r_p<c^2\). By elimination, the characteristic polynomial is the determinant of the upright two-by-two pencil with stiffness \(M\), updated by \((Ke_*)p_*^\top(sI-W_c)/z_*\). For this rank-one update, substitution of \(M e_*=-cJp_*\) gives
+\[
+\begin{aligned}
+a_1&=2h, & a_2&=h^2+S_m+2c^2+tc^2,\\
+a_3&=h\big[S_m+2c^2+t(2c^2-r_p)\big],&
+a_4&=t(h^2+c^2)(c^2-r_p).
+\end{aligned}
+\]
+The second Hurwitz determinant is \(h(2h^2+S_m+2c^2+tr_p)>0\). The third divided by \(h^2\) has the following positive coefficients in \(t\):
+\[
+(S_m+2c^2)(2h^2+S_m+2c^2),\qquad
+2c^2S_m+(2h^2+4c^2)r_p,\qquad
+(2c^2-r_p)r_p .
+\]
+The fourth determinant is positive as well. This proves attraction of the forced wrong tilt. The executable check verifies the quartic for the rational instance \(c=h=1\), \(K=\diag(11/18,11/3)\), and \(z_*=9/11\). For the Tank gains and \(c=2\), \(z_*=(20-2\sqrt{55})/9\) gives \(54.9579^\circ\).
+
+\section{Comparison and data protocol}
+\paragraph{Exact-sensor numerical comparison.}
+Use the oblique-field interval tuning of Supplement~B and normalize the first shooting quaternion before applying a common left rotation with rotation vector \((0.04,-0.02,0.025)\) rad. Add \((-0.004,0.003,0.003)\) to the initial normalized velocity \(E\). Run both observers on the autonomous error equation to \(240\,\mathrm{s}\) with DOP853, maximum step \(0.2\,\mathrm{s}\), relative tolerance \(3\times10^{-10}\), and absolute tolerance \(2\times10^{-12}\). The plots sample at \(0.04\,\mathrm{s}\). Tilt is \(\arccos(n^\top\evert)\), full attitude is the rotation angle of \(Q\), and the velocity error norm is \(g\|E\|\) with \(g=9.81\,\mathrm{m\,s}^{-2}\). This is a trajectory comparison at identical gains. Supplement~B establishes the underlying orbit and its attraction.
+
+\paragraph{Tank Dataset replay.}
+The \texttt{short\_test} channels and calibration are from the dataset authors \cite{xu2026}. The native timestamp is integer nanoseconds. Use the first IMU timestamp as the origin, and use the published camera-to-IMU and camera-to-DVL calibration matrices. The rounded calibration rotations are projected onto \(\SO\). Compose the two transformations to rotate the DVL velocity into the IMU frame. Subtract \(\omega\times r_{ID}\), with \(r_{ID}\) the lever arm from IMU to DVL and \(\omega\) the most recent gyro at each DVL time.
+
+The optical camera attitude is given in the AprilTag reference frame. Transform it to the IMU using the camera calibration and use spherical interpolation for poses at pre-roll and initialization times. From the pre-roll interval \(0.05\)--\(0.65\,\mathrm{s}\), use the mean of the optic-frame negative specific force to set the direction of gravity. The maximum measured lever-corrected speed during that interval is below \(0.025\,\mathrm{m\,s}^{-1}\). Align the optical frame to make that direction vertical. The archived optical stream has 300 poses, and the replay scores 277 of them, through \(13.814386\,\mathrm{s}\) after its start. The reference initializes the attitude at \(1.05\,\mathrm{s}\), with a common left \(ZYX\) Euler perturbation \((40^\circ,-8^\circ,6^\circ)\). Initial estimated velocity is the most recent DVL sample.
+
+The four observers then use the held IMU, held Doppler velocity, and the supplied scalar yaw rate. Optical attitudes after initialization serve as the scoring reference. The event grid splits at sensor and score timestamps. A Lie-group midpoint step uses the measurements held from the left endpoint, with a maximum step of \(4\,\mathrm{ms}\). The measured DVL median and maximum intervals are \(0.120\,\mathrm{s}\) and \(0.259\,\mathrm{s}\). The control uses \(c=0\) and the injected replay uses \(c=+2\,\mathrm{rad\,s}^{-1}\) from start to finish. Both use the recorded IMU and DVL samples intact. The angle between estimated and reference body-frame down directions is the score. The last \(3\,\mathrm{s}\) contain 61 optical scores. The \(2\,\mathrm{ms}\) refinement under injection changes each pointwise score by less than \(0.00032^\circ\) for each observer.
+
+\paragraph{Rates bracketing the lower threshold.}
+For the original Tank tuning the held-rate constant term is \(x^2-9x+9\), \(x=c^2\), so the lower threshold is \(\sqrt{(9-3\sqrt5)/2}=1.070466\ldots\,\mathrm{rad/s}\). Repeat the same protocol at \(1.00\) and \(1.15\,\mathrm{rad/s}\) and retain \(2\,\mathrm{rad/s}\) as the stress case. To resolve the weak early response, run each observer from two symmetrically perturbed initial estimates along the original upright system's dominant real mode at that rate. Normalize the mode's horizontal down-vector component to unit norm and use \(10^{-4}\) as the signed perturbation amplitude. The attitude and velocity offsets realize the mode to first order at the common initial estimate. Project the paired difference onto the original mode's left eigenvector, using the optical down vector and the DVL-referenced normalized velocity residual, and normalize the signed scalar by its initial value. Optical pose after launch enters the score only. The unperturbed tilt RMS uses the original common start.
+
+\begin{center}
+\begin{tabular}{r r rr rr}
+\hline
+ & Ideal real & \multicolumn{2}{c}{Paired projection at 3 s} & \multicolumn{2}{c}{Tail tilt RMS (deg)}\\
+\(c\) (rad/s) & rate (\(\mathrm{s}^{-1}\)) & Original & Both & Original & Both\\
+\hline
+1.00 & \(-0.09247\) & \(0.7484\) & \(-0.0718\) & \(0.637\) & \(0.677\)\\
+1.15 & \( 0.08359\) & \(1.2693\) & \( 0.1295\) & \(1.320\) & \(0.702\)\\
+2.00 & \( 0.41742\) & \(3.4277\) & \( 0.0920\) & \(40.649\) & \(0.746\)\\
+\hline
+\end{tabular}
+\end{center}
+
+Halving the maximum step changes the projected values at 3 s by at most \(1.51\cdot10^{-5}\). The unperturbed tilt traces initially decay at both nearby rates. The paired projection resolves attenuation below and amplification above the threshold on this finite replay.
+
+\input{round1.tex}
+\input{continuation.tex}
+\input{round2.tex}
+
+\clearpage
+\section{Kernel-checked proof bridges}\label{app:formal}
+The archive contains \texttt{ProofBridges.lean}, the Lean~4.36.0 and Mathlib pins, the command used to compile the file, and the kernel's \texttt{\#print axioms} output. The executable \texttt{verify\_rounding\_caps.py} checks that the exported interval bounds lie below the exact rational caps used in the Lean statements.
+
+Each of the 16 reported theorems depends on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The pivot check uses kernel reduction of exact rational comparisons.
+
+\paragraph{Aligned orbit.}
+The checked identities establish quaternion tangency, the horizontal magnetic polynomial expansion, the stationary reduced equations and the exact one-turn phase relation. The certificate inputs \(S-I/2500\) and the shifted dissipation margin in Supplement~E have five positive rational elimination pivots each. Lean checks the pivots directly on the two matrices and the square-completion identity underlying elimination. It also checks the rank-one cross-term bound for \(0\le\lambda\le1/5\).
+
+The \(4\pi\) spin's rational identities, signed interval propagation, and Floquet crossing use the mathematical derivation and separate verifier in Supplement~E.1.
+
+\paragraph{Partial correction.}
+The kernel checks the exact determinant of the two-by-two held-rate pencil, both Hurwitz determinant identities, and the reduction of positivity of all four leading minors to the sign of the constant coefficient under positive gains. It also checks the scalar completing-square threshold and the two quadratic endpoint identities behind the four-corner test. The classical Routh theorem and the nonlinear convergence proof are used as given in Supplement~K.
+
+\paragraph{Validated shooting.}
+The generic Lean theorem gives a unique fixed point of a map on a complete metric closed ball from its Lipschitz bound and the strict inward radii inequality. The kernel also checks multiplication of block metric bounds and the rational inequalities for the original uniform tube. The outward-rounded checker verifies the Taylor enclosures, section derivatives and interval Gram checks. The extended-box shooting, shared-face and split-return bounds are supplied by the verifier and Supplement~J. The geometric identifications and the nonlinear dynamical implications are justified in Supplements~B and~J.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

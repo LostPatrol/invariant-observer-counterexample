@@ -1,0 +1,62 @@
+% Proof of uniform continuation for the frozen oblique-field error cycle.
+\section{Quantified continuation of the frozen cycle}\label{app:parameter}
+
+\paragraph{Previous statement and enhancement.}
+The original 256-segment computation gives a primitive attracting cycle at one parameter vector and permits qualitative hyperbolic continuation. The result below certifies simultaneous, independent perturbations of both stiffnesses, all three damping gains, the heading gain and both magnetic direction coordinates. The observer, positive diagonal gain class and ideal sensor model are the same. The continuation also supplies a computed bound on the normal contraction over one turn.
+
+Write \(\theta=(k_1,k_2,h_1,h_2,d,\lambda,u,v)\) and
+\begin{equation}\label{eq:fieldchart}
+B(u,v)=\frac{(2u,2v,u^2+v^2-1)^\top}{1+u^2+v^2}.
+\end{equation}
+At \(\theta_0=(1/20,10,2,1/20,3/20,5,1/3,0)\), \(B=(3/5,0,-4/5)^\top\). For \(\rho=2^{-27}\), let \(\Theta\) denote the box with \(|\theta_i/\theta_{0i}-1|\le\rho\) for \(i\le6\) and \(|u-1/3|,|v|\le\rho\). All six gains are positive. The chart covers both directions of perturbation and \(B_h\ne0\) throughout. For example, the unit magnetic directions with angular distance at most \(\rho\) from \(B(\tfrac13,0)\) lie in the chart box. To see this, write \(t=\|B-B_0\|_2\le\rho\) and use the inverse \((u,v)=(B_x,B_y)/(1-B_z)\). The coordinate differences are bounded by \(4t/(3(9/5-t))\) and \(t/(9/5-t)\), respectively.
+
+\begin{proposition}\label{supp:parameter}
+The original frozen error cycle extends to a real-analytic branch on \(\Theta\). At every parameter in the box it is transversely exponentially attracting, has a least physical period in
+\([7.53396195650449,\,7.53397005757762]\,\mathrm{s}\), and its local return derivative has squared norm at most \(0.957\) in a common five-dimensional section metric.
+\end{proposition}
+
+\paragraph{Flow and derivative enclosure.}
+Use \(U=(w,x,y,z,X,Y,Z)\) with scalar-first quaternion and \(E=(X,Y,Z)\). Its quaternion equation is \(\dot q=(0,\Omega)*q/2\), and its velocity equation is \(\dot E=\Omega\times E+e_3-Qe_3-N E\). The polynomial extension uses \(n_x=2(xz+wy)\), \(n_y=2(yz-wx)\), \(n_z=1-2(x^2+y^2)\), \(\Omega_x=-k_2Y\) and \(\Omega_y=k_1X\). Its remaining rate is
+\[
+\Omega_z=2\lambda B_xB_y(x^2-y^2)+2\lambda(B_y^2-B_x^2)xy
+ -2\lambda(B_x^2+B_y^2)wz+\lambda B_yB_z n_x-\lambda B_xB_z n_y .
+\]
+This is \(-\lambda(JB_h)^\top(QB)_h\) on the sphere. The five yaw coefficients in this display and the five stiffness/damping coefficients give ten independent polynomial coordinates for differentiation. The rational map from \(\theta\) to these coordinates, and its derivative, are enclosed by the interval quotient and product rules. In particular if \(d_B=1+u^2+v^2\) and \(B=N_B/d_B\), then
+\(\partial_i B=(\partial_i N_B-B\partial_i d_B)/d_B\) for \(i=u,v\).
+
+The integration step in shooting time is \(1/32\), with timescale \(\alpha=T/8\), and there are \(256\) segments. Integrate \(U'=\alpha f(U;\theta)\). The differentiations with respect to the seven local initial coordinates, \(\alpha\) and the ten coefficients are the 18 first derivatives of this augmented flow. The coefficients and \(\alpha\) are constant along each segment. Differentiate the polynomial right-hand side by the first-order product rule. The state and jets then form an autonomous polynomial system. On each segment the strict interval Picard self-inclusion encloses its solution through the entire step, by the first-exit argument. Taylor coefficients through order \(19\) are enclosed from the start box and order \(20\) is enclosed from the Picard box. Taylor's formula with a remainder for each component proves the reported endpoints and derivative bounds. Applying the chain rule to the ten coefficient derivatives encloses \(D_\theta\mathcal H\) in the eight physical parameters.
+
+\paragraph{Uniform shooting contraction.}
+The residual \(\mathcal H(x;\theta)\) has \(1793\) coordinates. It enforces the seven continuity equations per segment with the final quaternion \(x\)-component omitted, plus the initial unit norm and \(y=0\) equations. Write \(x_0\) for the frozen 256 nodes and timescale, and \(R\) for an exact binary64 preconditioner proposed from the midpoint Jacobian. Choose an affine predictor \(x_c(\theta)=x_0+W(\theta-\theta_0)\), where \(W\) is any fixed numerical proposal. The checker proposes \(W\) from the central linear sensitivity. It evaluates the derivatives on a common box containing \(x_0\), all predictors and all cubes \(\|x-x_c(\theta)\|_\infty\le r\) for \(r=2^{-21}\). If \(b\) bounds \(|\theta-\theta_0|\) componentwise, an outward-rounded bound \(r+|W|b\) gives the radii for that box.
+
+For a proposed center Jacobian \(A_0\), the two acceptance bounds can be written as
+\begin{align*}
+q_\infty&\ \ge\ \|I-R A_0\|_\infty+
+      \big\|\,|R|\,|[D_x\mathcal H]-A_0|\mathbf 1\,\big\|_\infty,\\
+\eta&\ \ge\ \|R[\mathcal H(x_0;\theta_0)]\|_\infty+
+      \big\|\,|R|\,|[D_x\mathcal H]W+[D_\theta\mathcal H]|b\,\big\|_\infty .
+\end{align*}
+Here absolute values of interval entries are their maximum absolute endpoints. The second bound follows by integrating along the straight segment from \((x_0,\theta_0)\) to \((x_c(\theta),\theta)\), retaining the cancellation between the two differentiated terms. This segment lies in the common box. The first gives a Lipschitz bound for \(x\mapsto x-R\mathcal H(x;\theta)\), and the second bounds its center displacement. The strict inequality \(\eta+q_\infty r<r\) maps each cube into its interior and gives a unique fixed point there. Since \(\|I-RD_x\mathcal H\|_\infty<1\), both \(R\) and \(D_x\mathcal H\) are nonsingular. The fixed point solves the residual equations and depends analytically on \(\theta\) by the implicit function theorem. Local branches agree by uniqueness and the strict inward margin. At the center the original shooting root lies in this cube.
+
+Quaternion norm stays constant since \(q^\top ((0,\Omega)*q)=0\). The enclosures give positive \(x\)-coordinates at the initial and final ends of the lift, so the omitted coordinate is recovered from the other three and the norm. Positive initial \(y'\) gives a transverse nonconstant periodic solution. The initial lift and the opposite lift have the same \(E\) and are the only ways to return in the physical space. Whole-segment enclosures exclude the opposite lift throughout and the initial lift on segments \(1,\ldots,254\), numbering from zero. On the first and last segments \(y'>0\) and \(y=0\) at the corresponding endpoint of the full turn, which excludes an earlier same-lift return on these segments. This proves primitivity and identifies \(8\alpha\) as the least physical period.
+
+\paragraph{Uniform transverse decay.}
+Divide the \(256\) segments into \(16\) successive blocks. At each block start choose a quaternion component bounded away from zero and a second, transverse phase component. Use the five free components as coordinates on the unit-norm manifold intersected with the selected phase hyperplane through that exact orbit point. The initial chart uses quaternion \(x>0,y=0\). The lift derivative \(W_j\) has identity rows on the free coordinates, a zero phase row, and entries \(-q_i/q_{\rm elim}\) in the eliminated quaternion row for the free quaternion indices. Let \(M_j\) be the derivative of the time flow across block \(j\), \(f_{j+1}\) the vector field at the arrival, and \(e_{k_{j+1}}\) the phase coordinate vector there. The derivative from section \(j\) to \(j+1\) is
+\[
+A_j=C_{j+1}\left(I-\frac{f_{j+1}e_{k_{j+1}}^\top}
+                             {e_{k_{j+1}}^\top f_{j+1}}\right)M_jW_j .
+\]
+\(C_{j+1}\) selects the free coordinates. The projection follows by implicit differentiation of the arrival time, and the derivative of the one-turn return is the product of these derivatives. The chart construction is valid because each eliminated coordinate and selected phase speed has an interval excluding zero. The exact block matrices lie in the stated interval enclosures with each parameter fixed across the block.
+
+Let \(L_j\) be fixed metric factors, with \(L_{16}=L_0\). They are proposed by a backward periodic discrete Lyapunov calculation on midpoint block matrices. Let \(Z_j\) be an approximate inverse and \(e_j\) a bound on \(\|L_j Z_j-I\|_2\), such as \(5\|L_j Z_j-I\|_\infty\). The checker verifies \(e_j<1\) and checks, with directed endpoints, positive definiteness of
+\[
+\gamma_j(1-e_j)^2 I-(L_{j+1}A_j Z_j)^\top (L_{j+1}A_j Z_j).
+\]
+Each test uses a proposed congruence and an interval bound strictly below one on its symmetric defect from identity. Both \(L_j\) and \(Z_j\) are invertible by the inverse-defect test. Substituting \(w=Z_j v\) gives
+\(\|L_{j+1}A_j w\|^2\le\gamma_j\|L_j w\|^2\), since
+\(\|L_j Z_jv\|\ge(1-e_j)\|v\|\). Multiplication yields the return bound \(\prod_j\gamma_j<1\). Individual \(\gamma_j\) may exceed one. This local-metric test controls wrapping from a long ambient product, while using only certified short derivatives.
+
+\paragraph{Acceptance values.}
+The outward-rounded run gave \(q_\infty<0.377447\), \(\eta<2.9538290\cdot10^{-7}\), and \(\eta+q_\infty r<4.753635\cdot10^{-7}<r\). The same- and opposite-lift separations exceed \(0.0654248\) and \(0.8730603\), respectively. The minimum endpoint \(y'\) exceeds \(0.9754101\) in shooting time. The maximum inverse and congruence defects over all blocks are below \(4.236\cdot10^{-13}\) and \(0.999940\), respectively. The outward product of squared gains is below \(0.956728\). All interval operations use binary64 round-to-nearest followed by outward endpoint steps under gradual underflow, with fast-math and FMA contraction disabled in the C++ kernel. A computed inverse, trajectory or Gram factor is used as a proposal and is subject to the stated checks.
+
+The scaling \(Q_s(t)=Q(st)\), \(E_s(t)=E(st)/s\) maps \(K\) to \(s^2K\) and \(D,d,\lambda\) to \(sD,sd,s\lambda\) for any \(s>0\). The field is unchanged. Substitution in the error equation proves that each scaled box is also certified, with periods divided by \(s\) and the same squared return constant in the pullback metric. This gives explicit error cycles for every prescribed positive nominal heading gain with simultaneous gain and field perturbations in the scaled family.
