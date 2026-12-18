@@ -349,6 +349,6 @@ def verify(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline",type=Path,default=ROOT.parent/"research"/"baseline")
+    parser.add_argument("--baseline",type=Path,default=ROOT)
     parser.add_argument("--output",type=Path)
     verify(parser.parse_args())

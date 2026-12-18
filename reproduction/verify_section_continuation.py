@@ -466,7 +466,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, default=ROOT.parent / "research" / "baseline")
+    parser.add_argument("--baseline", type=Path, default=ROOT)
     parser.add_argument("--trial", action="append", required=True)
     parser.add_argument("--blocks", type=int, nargs="+", choices=[2,4,8,16,32,64], default=[BLOCK])
     parser.add_argument("--balance", type=int, default=1)

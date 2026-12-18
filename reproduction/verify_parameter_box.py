@@ -342,7 +342,7 @@ def main():
     """Certify the fixed family, with alternate radii available as explicit research inputs."""
     parser = argparse.ArgumentParser(description=__doc__)
     source_root = Path(__file__).resolve().parent
-    parser.add_argument("--baseline", type=Path, default=source_root.parent / "research" / "baseline")
+    parser.add_argument("--baseline", type=Path, default=source_root)
     parser.add_argument("--parameter-bits", type=int, default=27)
     parser.add_argument("--state-bits", type=int, default=21)
     parser.add_argument("--block-size", type=int, choices=(4, 8, 16, 32, 64), default=16)

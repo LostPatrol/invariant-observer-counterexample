@@ -289,7 +289,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, default=ROOT.parent / "research" / "baseline")
+    parser.add_argument("--baseline", type=Path, default=ROOT)
     parser.add_argument("--trial", action="append", required=True)
     parser.add_argument("--v-center", default="0")
     parser.add_argument("--blocks", type=int, nargs="+", default=[16])
